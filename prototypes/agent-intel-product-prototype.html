@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 竞品情报工作台 MVP 原型图</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --canvas: #ffffff;
+      --panel: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #d1d5db;
+      --line-strong: #9ca3af;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --good: #047857;
+      --good-soft: #d1fae5;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 16px 44px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .board {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 28px 72px;
+    }
+
+    .cover {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+      font-size: 36px;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    h4 {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .cover-lead {
+      max-width: 900px;
+      margin-bottom: 22px;
+      color: #374151;
+      font-size: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meta-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--panel);
+    }
+
+    .meta-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+
+    .meta-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      padding: 12px;
+      background: rgba(243, 244, 246, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      max-width: 760px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .flow-map {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .flow-step {
+      position: relative;
+      min-height: 128px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--canvas);
+    }
+
+    .flow-step::after {
+      content: "→";
+      position: absolute;
+      right: -13px;
+      top: 48px;
+      color: var(--line-strong);
+      font-weight: 900;
+    }
+
+    .flow-step:last-child::after {
+      content: "";
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .flow-step strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .flow-step span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .screen {
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: var(--canvas);
+      box-shadow: var(--shadow);
+    }
+
+    .screen.full {
+      grid-column: 1 / -1;
+    }
+
+    .screen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    .screen-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .screen-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #fff;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .screen-body {
+      padding: 16px;
+    }
+
+    .layout-dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 14px;
+      min-height: 650px;
+    }
+
+    .layout-two {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 14px;
+      min-height: 620px;
+    }
+
+    .layout-config {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 14px;
+      min-height: 620px;
+    }
+
+    .sidebar,
+    .panel,
+    .drawer,
+    .toolbar,
+    .list,
+    .wire-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+
+    .sidebar,
+    .drawer,
+    .panel {
+      padding: 14px;
+    }
+
+    .sidebar h4,
+    .drawer h4,
+    .panel h4 {
+      color: #374151;
+    }
+
+    .menu {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .menu-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #1d4ed8;
+    }
+
+    .workspace {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .screen-guidance {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    .screen-guidance p {
+      margin-bottom: 0;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .task-path {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .task-step {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .task-step strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .task-step span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hero-strip {
+      border: 2px solid #111827;
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .hero-strip h3 {
+      max-width: 760px;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      min-height: 86px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .top-signal {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .top-signal + .top-signal {
+      margin-top: 10px;
+    }
+
+    .signal-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 108px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .rank {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #111827;
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .signal-row h4 {
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .signal-row p {
+      margin-bottom: 8px;
+      color: #4b5563;
+      font-size: 13px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tag.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .tag.good {
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .tag.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .right-note {
+      display: grid;
+      gap: 10px;
+    }
+
+    .note-block {
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .note-block strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .note-block p,
+    .wire-card p,
+    .drawer p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .split-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .wire-card {
+      padding: 14px;
+      background: #fff;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 800;
+    }
+
+    .table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .status {
+      display: inline-flex;
+      min-height: 22px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .status.new {
+      background: var(--accent-soft);
+      color: #1d4ed8;
+    }
+
+    .status.review {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .status.good {
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .queue {
+      display: grid;
+      gap: 10px;
+    }
+
+    .queue-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .queue-item.active {
+      border-width: 2px;
+      border-color: var(--accent);
+    }
+
+    .queue-item h4 {
+      margin-bottom: 4px;
+    }
+
+    .queue-item p {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .score {
+      min-height: 58px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fff;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .score strong {
+      display: block;
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .textarea {
+      min-height: 110px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      padding-left: 16px;
+      border-left: 2px solid var(--line-strong);
+    }
+
+    .time-node {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .time-node::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 150px repeat(5, minmax(80px, 1fr));
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .matrix div {
+      min-height: 44px;
+      padding: 10px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .matrix div:nth-child(6n) {
+      border-right: 0;
+    }
+
+    .matrix .head {
+      background: #f3f4f6;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .input-like {
+      min-height: 36px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .source-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .run-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 12px;
+      min-height: 620px;
+    }
+
+    .browser-shot {
+      min-height: 360px;
+      border: 2px dashed var(--line-strong);
+      border-radius: 14px;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 8px, #e5e7eb 8px, #e5e7eb 16px) border-box;
+      padding: 14px;
+    }
+
+    .browser-bar {
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 8px;
+    }
+
+    .page-blocks {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .page-block {
+      min-height: 64px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .report-builder {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 12px;
+      min-height: 620px;
+    }
+
+    .block-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .report-page {
+      display: grid;
+      gap: 12px;
+      min-height: 560px;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .report-section {
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f9fafb;
+    }
+
+    .annotation {
+      margin-top: 10px;
+      padding: 12px;
+      border-left: 4px solid var(--accent);
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 13px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .legend i {
+      width: 16px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--line-strong);
+    }
+
+    .legend .l-new {
+      background: var(--accent);
+    }
+
+    .legend .l-review {
+      background: var(--warn);
+    }
+
+    .legend .l-good {
+      background: var(--good);
+    }
+
+    @media (max-width: 1100px) {
+      .meta-grid,
+      .flow-map,
+      .screens,
+      .layout-dashboard,
+      .layout-two,
+      .layout-config,
+      .run-board,
+      .report-builder {
+        grid-template-columns: 1fr;
+      }
+
+      .screen.full {
+        grid-column: auto;
+      }
+
+      .flow-step::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .board {
+        padding: 18px 14px 48px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .screen-actions,
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .kpis,
+      .split-cards,
+      .form-grid,
+      .score-grid,
+      .task-path {
+        grid-template-columns: 1fr;
+      }
+
+      .matrix {
+        overflow-x: auto;
+        grid-template-columns: 140px repeat(5, 120px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <section class="cover">
+      <p class="eyebrow">Product Prototype v0.1</p>
+      <h1>通用 Agent 竞品情报工作台</h1>
+      <p class="cover-lead">面向自己和设计团队的竞品情报系统原型。它不是单纯的资讯聚合器，而是一个“每天帮助团队做判断、做取舍、沉淀设计启发”的工作台。</p>
+      <div class="meta-grid">
+        <div class="meta-card"><strong>核心用户</strong><span>国内设计团队、产品经理、Agent 设计负责人</span></div>
+        <div class="meta-card"><strong>首个场景</strong><span>每天 5 分钟读懂通用 Agent 竞品变化</span></div>
+        <div class="meta-card"><strong>MVP 输入</strong><span>固定信源、竞品关键词、人工高价值证据</span></div>
+        <div class="meta-card"><strong>MVP 输出</strong><span>HTML 日报、Review 分数、设计议题、知识库素材</span></div>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <span class="nav-label">原型目录，不是产品导航</span>
+      <a href="#flow">产品闭环</a>
+      <a href="#daily">日报首页</a>
+      <a href="#review">人工 Review</a>
+      <a href="#competitor">竞品档案</a>
+      <a href="#source">信源配置</a>
+      <a href="#journey">流程巡检</a>
+      <a href="#builder">汇报输出</a>
+    </nav>
+
+    <section class="section" id="flow">
+      <div class="section-head">
+        <div>
+          <h2>产品闭环</h2>
+          <p>从“收集信息”升级为“训练团队判断标准”。MVP 不追求全自动，而是把 AI 粗筛、AI 深读和人工 Review 串成每天可运行的固定流程。</p>
+        </div>
+      </div>
+      <div class="flow-map">
+        <div class="flow-step"><span class="step-num">1</span><strong>配置偏好</strong><span>竞品、能力标签、信源、语言优先级、分析偏好</span></div>
+        <div class="flow-step"><span class="step-num">2</span><strong>多源采集</strong><span>官方、GitHub、X、小红书、文章、视频字幕</span></div>
+        <div class="flow-step"><span class="step-num">3</span><strong>低成本粗筛</strong><span>去重、噪声过滤、可信度初判、Top 10 排序</span></div>
+        <div class="flow-step"><span class="step-num">4</span><strong>深度分析</strong><span>能力变化、交互范式、设计启发、待复核点</span></div>
+        <div class="flow-step"><span class="step-num">5</span><strong>日报输出</strong><span>中文优先、证据可追溯、先判断后证据</span></div>
+        <div class="flow-step"><span class="step-num">6</span><strong>人工 Review</strong><span>打分、动作、我的判断、下一步</span></div>
+        <div class="flow-step"><span class="step-num">7</span><strong>反馈进化</strong><span>更新偏好、评分规则、知识库和汇报素材</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="daily">
+      <div class="section-head">
+        <div>
+          <h2>页面 1：每日情报首页</h2>
+          <p>目标是“5 分钟进入判断”。首屏必须让设计团队知道今天最重要的变化、为什么重要、需要做什么。</p>
+        </div>
+        <div class="legend">
+          <span><i class="l-new"></i>高优先级</span>
+          <span><i class="l-good"></i>可直接入结论</span>
+          <span><i class="l-review"></i>待核验</span>
+        </div>
+      </div>
+      <article class="screen full">
+        <div class="screen-topbar">
+          <div class="screen-title"><span class="dot"></span>日报首页 · 入口页</div>
+          <div class="screen-actions">
+            <span class="button">切换日期</span>
+            <span class="button">导出 HTML</span>
+            <span class="button primary">进入 Review</span>
+          </div>
+        </div>
+        <div class="screen-body layout-dashboard">
+          <section class="workspace">
+            <div class="screen-guidance">
+              <p><strong>这个页面只做一件事：</strong>让设计团队先读懂今天最重要的判断，然后处理 Top 信号，最后进入 Review 或沉淀。</p>
+              <span class="status new">主路径</span>
+            </div>
+
+            <div class="task-path">
+              <div class="task-step"><strong>1. 看今日判断</strong><span>先确认今天是否值得开设计讨论。</span></div>
+              <div class="task-step"><strong>2. 处理 Top 3</strong><span>每条信号都有推荐动作。</span></div>
+              <div class="task-step"><strong>3. 进入 Review</strong><span>对剩余信号打分、取舍、沉淀。</span></div>
+            </div>
+
+            <div class="hero-strip">
+              <p class="eyebrow">今日一句话判断</p>
+              <h3>通用 Agent 正从对话/代码助手转向可视化工作台，多 Agent 管理和指向式批注会成为前台体验。</h3>
+              <div class="tag-row">
+                <span class="tag">多 Agent 协同</span>
+                <span class="tag">设计/原型生成</span>
+                <span class="tag">浏览器/电脑操作</span>
+                <span class="tag warn">1 条待核验</span>
+              </div>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi"><strong>8</strong><span>近七天有效信号</span></div>
+              <div class="kpi"><strong>5</strong><span>监控竞品</span></div>
+              <div class="kpi"><strong>7</strong><span>官方来源</span></div>
+              <div class="kpi"><strong>3</strong><span>建议转设计议题</span></div>
+            </div>
+
+            <div class="top-signal">
+              <div class="signal-row">
+                <div class="rank">Top 1</div>
+                <div>
+                  <h4>Cursor Design Mode 支持多选 UI 元素与语音输入</h4>
+                  <p>这条信号直接影响我方“设计师如何告诉 Agent 要改哪里”的输入范式。</p>
+                  <div class="tag-row">
+                    <span class="tag good">官方</span>
+                    <span class="tag">指向式批注</span>
+                    <span class="tag">设计协同</span>
+                  </div>
+                </div>
+                <span class="button primary">转设计议题</span>
+              </div>
+            </div>
+
+            <div class="top-signal">
+              <div class="signal-row">
+                <div class="rank">Top 2</div>
+                <div>
+                  <h4>Devin Desktop 从结对编程转向 Agent 管理台</h4>
+                  <p>这说明多 Agent 不再只是后台能力，而会成为前台可管理对象。</p>
+                  <div class="tag-row">
+                    <span class="tag good">官方</span>
+                    <span class="tag">多 Agent 管理</span>
+                    <span class="tag">任务看板</span>
+                  </div>
+                </div>
+                <span class="button">做方案发散</span>
+              </div>
+            </div>
+
+            <div class="split-cards">
+              <div class="wire-card"><h4>对设计的启发</h4><p>输入从“长 prompt”转向“选择对象、补充意图、预览修改、可回退”。</p></div>
+              <div class="wire-card"><h4>需要人工判断</h4><p>Manus 的研究和浏览器能力来自第三方来源，先进入待核验队列。</p></div>
+            </div>
+          </section>
+
+          <aside class="drawer">
+            <h4>下一步动作</h4>
+            <p>右侧只回答“读完今天该做什么”，不承担导航职责。</p>
+            <div class="right-note">
+              <div class="note-block"><strong>主动作</strong><p>开一个设计议题：指向式批注和语音补充如何进入我方 Agent。</p></div>
+              <div class="note-block"><strong>复核动作</strong><p>补一条一手体验：验证 Cursor Design Mode 是否支持复杂页面批注。</p></div>
+              <div class="note-block"><strong>沉淀动作</strong><p>把多 Agent 管理台作为新范式进入竞品库。</p></div>
+            </div>
+            <div class="annotation">调整后：页面内不再出现第二套导航，避免和顶部原型目录混淆。</div>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="review">
+      <div class="section-head">
+        <div>
+          <h2>页面 2：人工 Review 工作台</h2>
+          <p>产品的关键不是全自动，而是让人的判断回流系统。这个页面服务每天 30 至 60 分钟的人工筛选。</p>
+        </div>
+      </div>
+      <article class="screen full">
+        <div class="screen-topbar">
+          <div class="screen-title"><span class="dot"></span>Review Queue</div>
+          <div class="screen-actions">
+            <span class="button">只看待核验</span>
+            <span class="button">只看设计相关</span>
+            <span class="button primary">保存到 reviews.jsonl</span>
+          </div>
+        </div>
+        <div class="screen-body layout-two">
+          <section class="workspace">
+            <div class="toolbar panel">
+              <div class="tag-row">
+                <span class="tag good">Top 10</span>
+                <span class="tag">未评分 6</span>
+                <span class="tag warn">待核验 1</span>
+                <span class="tag">可入库 2</span>
+                <span class="tag">设计议题 3</span>
+              </div>
+            </div>
+            <div class="queue">
+              <div class="queue-item active">
+                <h4>Cursor Design Mode 支持多选 UI 元素与语音输入</h4>
+                <p>推荐动作：转设计议题。原因：直接影响设计师和 Agent 的交互输入范式。</p>
+                <div class="tag-row"><span class="tag good">官方</span><span class="tag">高相关</span><span class="tag">可行动</span></div>
+              </div>
+              <div class="queue-item">
+                <h4>Devin Desktop Agent Command Center</h4>
+                <p>推荐动作：做方案发散。原因：多 Agent 管理可能成为工作台主界面。</p>
+              </div>
+              <div class="queue-item">
+                <h4>Manus 六月能力状态</h4>
+                <p>推荐动作：继续核验。原因：目前来自第三方文章。</p>
+                <div class="tag-row"><span class="tag warn">待核验</span></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="drawer">
+            <h4>信号详情与打分</h4>
+            <p>原始来源、中文摘要、英文原文、模型初判和人工判断聚合在一个面板。</p>
+            <div class="score-grid" style="margin-top: 12px;">
+              <div class="score"><strong>9</strong>相关性</div>
+              <div class="score"><strong>8</strong>新颖性</div>
+              <div class="score"><strong>9</strong>可信度</div>
+              <div class="score"><strong>9</strong>可行动</div>
+              <div class="score"><strong>8</strong>复用价值</div>
+            </div>
+            <div class="textarea" style="margin-top: 12px;">我的判断：这不是一个功能点，而是 Agent 输入范式变化。可拆成选区、语音补充、视觉上下文、修改预览四个设计命题。</div>
+            <div class="action-bar">
+              <span class="button primary">转设计议题</span>
+              <span class="button">入知识库</span>
+              <span class="button">继续追踪</span>
+              <span class="button">忽略</span>
+            </div>
+            <div class="annotation">每次 Review 都要产出结构化反馈，后续用于学习你的偏好。</div>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="competitor">
+      <div class="section-head">
+        <div>
+          <h2>页面 3：竞品档案与能力矩阵</h2>
+          <p>日报解决“今天看什么”，竞品档案解决“长期如何比较”。这里聚合每个竞品的能力、证据、时间线和设计范式。</p>
+        </div>
+      </div>
+      <article class="screen full">
+        <div class="screen-topbar">
+          <div class="screen-title"><span class="dot"></span>Competitor Profile</div>
+          <div class="screen-actions">
+            <span class="button">Codex</span>
+            <span class="button active">Cursor</span>
+            <span class="button">Devin</span>
+            <span class="button">Claude</span>
+            <span class="button">Manus</span>
+          </div>
+        </div>
+        <div class="screen-body layout-two">
+          <section class="workspace">
+            <div class="hero-strip">
+              <p class="eyebrow">Cursor</p>
+              <h3>本周变化：从代码编辑器继续外扩到设计协作和 Agent 编排。</h3>
+              <div class="tag-row">
+                <span class="tag">Design Mode</span>
+                <span class="tag">Custom Tools</span>
+                <span class="tag">Subagents</span>
+                <span class="tag">Context Usage</span>
+              </div>
+            </div>
+            <div class="matrix">
+              <div class="head">能力方向</div>
+              <div class="head">Codex</div>
+              <div class="head">Claude</div>
+              <div class="head">Manus</div>
+              <div class="head">Devin</div>
+              <div class="head">Cursor</div>
+              <div>设计/原型生成</div><div><span class="status new">新增</span></div><div></div><div><span class="status review">待确认</span></div><div></div><div><span class="status good">强化</span></div>
+              <div>多 Agent 协同</div><div></div><div></div><div></div><div><span class="status good">强化</span></div><div><span class="status new">新增</span></div>
+              <div>浏览器/电脑操作</div><div><span class="status">已有</span></div><div><span class="status">已有</span></div><div><span class="status review">待确认</span></div><div></div><div><span class="status new">新增</span></div>
+              <div>上下文/记忆管理</div><div><span class="status">已有</span></div><div></div><div></div><div><span class="status new">新增</span></div><div><span class="status good">强化</span></div>
+            </div>
+            <div class="split-cards">
+              <div class="wire-card"><h4>能力变化摘要</h4><p>把每周信号沉淀为能力快照，支持横向比较和时间趋势。</p></div>
+              <div class="wire-card"><h4>设计范式摘要</h4><p>抽象出“指向式批注、上下文可视化、工具授权”等可复用模式。</p></div>
+            </div>
+          </section>
+          <aside class="drawer">
+            <h4>时间线</h4>
+            <div class="timeline">
+              <div class="time-node"><strong>2026-06-05</strong><p>Design Mode 支持多选 UI 元素与语音输入。</p></div>
+              <div class="time-node"><strong>2026-06-04</strong><p>Canvas 引入 Design Mode 和上下文使用报告。</p></div>
+              <div class="time-node"><strong>2026-06-04</strong><p>SDK 增加 custom tools、auto-review、nested subagents。</p></div>
+            </div>
+            <div class="annotation">竞品档案不是列表页，而是“能力快照 + 时间变化 + 证据链”。</div>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="source">
+      <div class="section-head">
+        <div>
+          <h2>页面 4：信源与偏好配置</h2>
+          <p>让系统贴合你的判断标准。MVP 先支持可配置文件，后续再做成可视化配置页面。</p>
+        </div>
+      </div>
+      <div class="screens">
+        <article class="screen">
+          <div class="screen-topbar">
+            <div class="screen-title"><span class="dot"></span>Source Setup</div>
+            <div class="screen-actions"><span class="button primary">保存配置</span></div>
+          </div>
+          <div class="screen-body">
+            <div class="screen-guidance">
+              <p><strong>这个页面只做一件事：</strong>把“我关心什么、从哪里采、用什么规则筛”配置清楚，避免 Agent 自己发散。</p>
+              <span class="pill blue">配置入口</span>
+            </div>
+            <div class="task-path" style="margin-top: 12px;">
+              <div class="task-step"><strong>1. 定义对象</strong><span>竞品、能力标签、关键词。</span></div>
+              <div class="task-step"><strong>2. 固定信源</strong><span>官方、社区、中文实践。</span></div>
+              <div class="task-step"><strong>3. 设置判断</strong><span>语言、偏好、成本策略。</span></div>
+            </div>
+            <section class="workspace" style="margin-top: 14px;">
+              <div class="form-grid">
+                <div class="field"><label>竞品名称</label><div class="input-like">Cursor / Devin / Codex / Claude / Manus</div></div>
+                <div class="field"><label>关键词</label><div class="input-like">design mode, subagents, computer use, workflow</div></div>
+                <div class="field"><label>语言优先级</label><div class="input-like">英文优先采集，中文优先呈现</div></div>
+                <div class="field"><label>日报目标</label><div class="input-like">指导 Agent 交互设计，支持老板汇报</div></div>
+              </div>
+              <div class="source-list">
+                <div class="source-card"><div><strong>官方 changelog / release notes</strong><p>最高可信度，直接进入候选结论。</p></div><span class="status good">启用</span></div>
+                <div class="source-card"><div><strong>X / Reddit / HN</strong><p>用于发现新线索，需要交叉验证。</p></div><span class="status">启用</span></div>
+                <div class="source-card"><div><strong>小红书 / B站 / 公众号</strong><p>用于中文实践复盘和工具玩法。</p></div><span class="status">启用</span></div>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-topbar">
+            <div class="screen-title"><span class="dot"></span>Preference Model</div>
+            <div class="screen-actions"><span class="button">查看历史评分</span></div>
+          </div>
+          <div class="screen-body">
+            <div class="hero-strip">
+              <p class="eyebrow">我的判断标准</p>
+              <h3>我更关心 Agent 的交互范式、设计协同、可控执行和可落地业务玩法，而不是纯学术动态。</h3>
+            </div>
+            <div class="split-cards" style="margin-top: 12px;">
+              <div class="wire-card"><h4>高权重</h4><p>设计/原型生成、多 Agent 管理、浏览器操作、工作流执行。</p></div>
+              <div class="wire-card"><h4>低权重</h4><p>模型 benchmark、融资消息、泛 AI wrapper、无证据爆料。</p></div>
+              <div class="wire-card"><h4>自动学习</h4><p>根据人工打分样本，定期更新排序提示词和过滤规则。</p></div>
+              <div class="wire-card"><h4>成本策略</h4><p>便宜模型粗筛，强模型只处理 Top 10。</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="section-head">
+        <div>
+          <h2>页面 5：一手体验巡检与流程反向工程</h2>
+          <p>这是 Phase 3/4，不放进第一天 MVP，但需要提前定义信息结构。它用于分析“交互流程和范式”，不是只看静态网页内容。</p>
+        </div>
+      </div>
+      <article class="screen full">
+        <div class="screen-topbar">
+          <div class="screen-title"><span class="dot"></span>Interaction Reverse Engineering</div>
+          <div class="screen-actions">
+            <span class="button">新建巡检任务</span>
+            <span class="button primary">运行标准任务</span>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="screen-guidance">
+            <p><strong>这个页面只做一件事：</strong>按同一组标准任务体验竞品，把交互范式、状态节点、失败恢复记录成证据。</p>
+            <span class="pill yellow">Phase 3</span>
+          </div>
+          <div class="task-path" style="margin-top: 12px;">
+            <div class="task-step"><strong>1. 选择标准任务</strong><span>创建项目、修改 UI、授权操作。</span></div>
+            <div class="task-step"><strong>2. 观察过程</strong><span>截图、DOM、动作、等待状态。</span></div>
+            <div class="task-step"><strong>3. 记录体验判断</strong><span>可控性、恢复性、认知成本。</span></div>
+          </div>
+          <div class="run-board" style="padding-top: 14px;">
+            <section class="workspace">
+              <div class="source-list">
+                <div class="source-card"><div><strong>当前任务：创建第一个项目</strong><p>用户从首页进入 onboarding，创建项目并让 Agent 生成首个结果。</p></div><span class="status">运行中</span></div>
+                <div class="source-card"><div><strong>下一任务：让 Agent 修改 UI</strong><p>验证是否支持选区批注、增量修改和人工接管。</p></div><span class="status muted">待运行</span></div>
+              </div>
+              <div class="browser-shot">
+                <div class="browser-bar">https://competitor.app/onboarding/new-project</div>
+                <div class="page-blocks">
+                  <div class="page-block"></div>
+                  <div class="page-block" style="width: 72%;"></div>
+                  <div class="page-block" style="width: 88%;"></div>
+                  <div class="page-block" style="width: 56%;"></div>
+                </div>
+              </div>
+              <div class="split-cards">
+                <div class="wire-card"><h4>当前节点</h4><p>用户已授权浏览器操作，Agent 正在等待确认修改范围。</p></div>
+                <div class="wire-card"><h4>体验观察</h4><p>权限提示清楚，但失败恢复入口不明显，需要记录为风险点。</p></div>
+              </div>
+            </section>
+            <aside class="drawer">
+              <h4>状态图</h4>
+              <div class="timeline">
+                <div class="time-node"><strong>打开首页</strong><p>捕获 visible text、DOM outline、截图。</p></div>
+                <div class="time-node"><strong>点击 CTA</strong><p>记录页面跳转和表单字段。</p></div>
+                <div class="time-node"><strong>授权操作</strong><p>记录权限弹窗、用户理解成本。</p></div>
+                <div class="time-node"><strong>失败恢复</strong><p>记录能否重试、回退、接管。</p></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="builder">
+      <div class="section-head">
+        <div>
+          <h2>页面 6：知识库与战略汇报输出</h2>
+          <p>日报不是终点。真正的产品价值是把高质量判断沉淀成可复用的竞品库、设计议题和汇报素材。</p>
+        </div>
+      </div>
+      <article class="screen full">
+        <div class="screen-topbar">
+          <div class="screen-title"><span class="dot"></span>Insight Library & Report Builder</div>
+          <div class="screen-actions">
+            <span class="button">同步 Notion</span>
+            <span class="button">导出 HTML</span>
+            <span class="button primary">生成老板汇报</span>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="screen-guidance">
+            <p><strong>这个页面只做一件事：</strong>把已验证的判断组织成不同受众能读懂的输出，同时保留证据链。</p>
+            <span class="pill green">输出终点</span>
+          </div>
+          <div class="task-path" style="margin-top: 12px;">
+            <div class="task-step"><strong>1. 选素材</strong><span>只选已沉淀或已核验的洞察。</span></div>
+            <div class="task-step"><strong>2. 生成结构</strong><span>按受众生成摘要、汇报或专题。</span></div>
+            <div class="task-step"><strong>3. 带证据导出</strong><span>每个观点都能回看来源。</span></div>
+          </div>
+          <div class="report-builder" style="padding-top: 14px;">
+            <section class="workspace">
+              <div class="source-list">
+                <div class="source-card"><div><strong>可选素材：指向式批注</strong><p>来源：Cursor / Codex，适合进入设计启发。</p></div><span class="status good">已选</span></div>
+                <div class="source-card"><div><strong>可选素材：多 Agent 管理台</strong><p>来源：Devin / Cursor，适合进入战略判断。</p></div><span class="status good">已选</span></div>
+                <div class="source-card"><div><strong>可选素材：失败恢复</strong><p>来源：Claude / Manus，证据不足，先留在待核验。</p></div><span class="status">待核验</span></div>
+              </div>
+              <section class="report-page">
+                <div class="report-section"><h4>汇报标题</h4><p>通用 Agent 产品范式从对话助手转向可视化工作台</p></div>
+                <div class="report-section"><h4>核心判断</h4><p>下一代 Agent 体验会围绕可控执行、可见上下文、多 Agent 协同和设计批注展开。</p></div>
+                <div class="report-section"><h4>竞品证据</h4><p>Codex、Cursor、Devin、Claude、Manus 的近七天信号与证据链。</p></div>
+                <div class="report-section"><h4>我方机会</h4><p>选区批注、任务看板、权限接管、上下文报告。</p></div>
+              </section>
+            </section>
+            <aside class="drawer">
+              <h4>输出设置</h4>
+              <div class="field"><label>受众</label><div class="input-like">设计团队 / 产品负责人 / 老板</div></div>
+              <div class="field" style="margin-top: 10px;"><label>深度</label><div class="input-like">3 页摘要 / 10 页汇报 / 详细报告</div></div>
+              <div class="field" style="margin-top: 10px;"><label>证据策略</label><div class="input-like">只用官方来源；待核验单独标注</div></div>
+              <div class="annotation">汇报生成要保留证据链，避免变成无来源观点。</div>
+            </aside>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

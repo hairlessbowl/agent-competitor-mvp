@@ -1,0 +1,213 @@
+{
+  "report_title": "通用 Agent 竞品情报日报",
+  "window_days": 7,
+  "language_priority": ["en", "zh"],
+  "max_live_results_per_query": 4,
+  "live_search_enabled": true,
+  "review_dimensions": [
+    "relevance",
+    "novelty",
+    "credibility",
+    "actionability",
+    "reuse_value"
+  ],
+  "capability_labels": {
+    "coding_agent": "代码/研发 Agent",
+    "browser_computer_use": "浏览器/电脑操作",
+    "multi_agent": "多 Agent 协同",
+    "workflow_execution": "长任务/工作流",
+    "design_prototyping": "设计/原型生成",
+    "tool_ecosystem": "工具生态/插件",
+    "enterprise_control": "企业治理/权限",
+    "memory_context": "上下文/记忆管理"
+  },
+  "targets": [
+    {
+      "name": "OpenAI Codex",
+      "aliases": ["Codex", "OpenAI Codex", "ChatGPT Codex"],
+      "keywords": ["codex", "computer use", "remote control", "sites", "annotations", "plugin", "workflow", "browser", "design"]
+    },
+    {
+      "name": "Claude / Claude Code",
+      "aliases": ["Claude Code", "Claude Computer Use", "Claude Cowork", "Anthropic Claude"],
+      "keywords": ["claude code", "computer use", "cowork", "chrome", "skills", "connector", "agent", "coding", "enterprise"]
+    },
+    {
+      "name": "Manus",
+      "aliases": ["Manus", "Manus AI", "manus.im"],
+      "keywords": ["manus", "agent mode", "wide research", "browser operator", "cloud", "slides", "websites", "autonomous"]
+    },
+    {
+      "name": "Devin / Devin Desktop",
+      "aliases": ["Devin", "Devin Desktop", "Cognition Devin", "Windsurf"],
+      "keywords": ["devin", "windsurf", "agent command center", "spaces", "agent client protocol", "local agent", "cloud agent", "subagents"]
+    },
+    {
+      "name": "Cursor",
+      "aliases": ["Cursor", "Cursor Agent", "Cursor SDK"],
+      "keywords": ["cursor", "design mode", "custom tools", "auto-review", "sdk", "subagents", "canvas", "agent"]
+    }
+  ],
+  "capability_taxonomy": {
+    "coding_agent": ["code", "coding", "software", "developer", "ide", "sdk", "pull request", "diff"],
+    "browser_computer_use": ["browser", "computer use", "chrome", "click", "type", "dom", "console", "network"],
+    "multi_agent": ["multi-agent", "subagent", "subagents", "parallel", "command center", "spaces"],
+    "workflow_execution": ["workflow", "task", "automation", "autonomous", "schedule", "remote", "long-running"],
+    "design_prototyping": ["design", "prototype", "ui", "canvas", "annotations", "websites", "slides", "visual"],
+    "tool_ecosystem": ["plugin", "connector", "mcp", "tools", "custom tools", "agent client protocol", "acp"],
+    "enterprise_control": ["enterprise", "admin", "permissions", "security", "roles", "compliance", "policy"],
+    "memory_context": ["memory", "context", "context usage", "shared context", "state", "store"]
+  },
+  "live_search_queries": [
+    "\"OpenAI Codex\" agent updates June 2026",
+    "\"Claude Code\" \"computer use\" \"June 2026\"",
+    "\"Manus AI\" \"Agent Mode\" \"June 2026\"",
+    "\"Devin Desktop\" \"Agent Command Center\"",
+    "\"Cursor\" \"Design Mode\" \"Jun 2026\""
+  ],
+  "manual_evidence": [
+    {
+      "target": "OpenAI Codex",
+      "title": "Codex for every role, tool, and workflow",
+      "source": "OpenAI",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-06-02",
+      "url": "https://openai.com/index/codex-for-every-role-tool-workflow/",
+      "title_zh": "Codex 从代码 Agent 扩展到多角色工作流",
+      "summary_zh": "OpenAI 发布面向不同角色的 Codex 插件、可托管交互网站/应用的 Sites，以及可在产物上精准标注修改的 annotations。信号是：Codex 正从“写代码”扩展到产品、设计、运营等跨职能知识工作。",
+      "summary": "OpenAI introduced role-specific Codex plugins, Sites for hosted interactive websites/apps, and annotations for precise in-place refinement. The product direction expands Codex from coding into cross-functional knowledge work, including product design and creative production.",
+      "confidence": 0.95
+    },
+    {
+      "target": "OpenAI Codex",
+      "title": "ChatGPT release notes: Codex remote/computer-use related updates",
+      "source": "OpenAI Help Center",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-05-29",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "title_zh": "Codex 近期基线：远程控制与 Computer Use 能力",
+      "summary_zh": "近期 Codex 更新包括 Windows Computer Use、跨设备远程控制、内置浏览器体验优化和使用画像。这条不在近七天窗口内，但可作为理解 Codex 当前能力边界的基线。",
+      "summary": "Recent Codex updates include Computer Use on Windows, remote-control workflows across devices, responsiveness and in-app browser improvements, and usage profiles. This is outside the exact seven-day window but is relevant baseline context for current capability assessment.",
+      "confidence": 0.9
+    },
+    {
+      "target": "Claude / Claude Code",
+      "title": "Claude release notes: Enterprise custom admin roles",
+      "source": "Claude Help Center",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-06-02",
+      "url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_zh": "Claude 强化企业角色与管理权限",
+      "summary_zh": "Anthropic 扩展了企业自定义角色，成员可以在不是 owner 的情况下访问账单或隐私管理能力。这不是 Agent 自主性的直接升级，但说明企业级 Agent 产品正在补治理、权限和管理体验。",
+      "summary": "Anthropic extended custom roles with admin permissions so enterprise members can access billing or privacy administration without being owners. The signal is less about agent autonomy and more about enterprise governance around agent deployment.",
+      "confidence": 0.9
+    },
+    {
+      "target": "Claude / Claude Code",
+      "title": "Claude release notes: Computer use research preview in Cowork and Claude Code",
+      "source": "Claude Help Center",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-03-23",
+      "url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_zh": "Claude Computer Use 基线：可操作屏幕、文件与开发工具",
+      "summary_zh": "Claude 可打开文件、运行开发工具、点击和导航用户屏幕。这是较早的能力基线，用于对比 Claude 与其他竞品在可控执行、接管和失败恢复上的交互范式。",
+      "summary": "Claude can open files, run developer tools, point, click, and navigate the user's screen for Pro and Max users. This is older baseline evidence, included to compare Claude's reachable agent interaction pattern with current competitors.",
+      "confidence": 0.85
+    },
+    {
+      "target": "Cursor",
+      "title": "Cursor 3.7: Design Mode improvements",
+      "source": "Cursor Changelog",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-06-05",
+      "url": "https://cursor.com/changelog",
+      "title_zh": "Cursor Design Mode 支持多选 UI 元素与语音输入",
+      "summary_zh": "Cursor 浏览器中的 Design Mode 已支持同时选择多个 UI 元素，并可在 Agent 运行时用语音补充意图。Agent 能看到所选元素、代码、周边布局和视觉关系，这对设计团队的“指哪改哪”交互很有参考价值。",
+      "summary": "Cursor Design Mode in the browser now supports selecting multiple UI elements and voice input while the agent is running. The agent sees selected elements, code, surrounding layout, and visual relationships, which is directly relevant to design-team interaction patterns.",
+      "confidence": 0.95
+    },
+    {
+      "target": "Cursor",
+      "title": "Cursor SDK: custom stores, custom tools, auto-review, nested subagents",
+      "source": "Cursor Changelog",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-06-04",
+      "url": "https://cursor.com/changelog",
+      "title_zh": "Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent",
+      "summary_zh": "Cursor SDK 增加 custom tools、本地 tool call 自动审查、JSONL/custom stores，以及可任意深度嵌套的 subagents。信号是：Agent 编排正在产品化，权限门、状态持久化和工具审查会成为体验重点。",
+      "summary": "Cursor SDK added custom tools, local auto-review for tool calls, JSONL/custom stores, and subagents nested to any depth. The signal is a move toward production-grade agent orchestration with explicit permission gates and persistent state.",
+      "confidence": 0.95
+    },
+    {
+      "target": "Cursor",
+      "title": "Cursor Canvas Design Mode and Context Usage Report",
+      "source": "Cursor Changelog",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-06-04",
+      "url": "https://cursor.com/changelog",
+      "title_zh": "Cursor Canvas 支持 Design Mode，并展示上下文使用报告",
+      "summary_zh": "Cursor 将 Design Mode 带入 canvas，并增加交互式上下文使用报告，解释 tokens 被系统提示、工具、规则、skills 等部分如何消耗。它提供了一个可视化调试 Agent 行为的界面。",
+      "summary": "Cursor brought Design Mode into canvases and added an interactive context usage report that explains where tokens go across system prompt, tools, rules, skills, and other context. This gives users a visible debug surface for agent behavior.",
+      "confidence": 0.95
+    },
+    {
+      "target": "Devin / Devin Desktop",
+      "title": "Introducing Devin Desktop",
+      "source": "Cognition",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-06-02",
+      "url": "https://cognition.ai/blog/introducing-devin-desktop",
+      "title_zh": "Devin Desktop：从结对编程转向 Agent 管理台",
+      "summary_zh": "Cognition 发布 Devin Desktop，定位为 Windsurf 的下一代形态。核心信号是从“和一个 Agent 结对编程”转向“管理多个本地/云端 Agent”，并通过 Agent Command Center 和 Spaces 共享上下文。",
+      "summary": "Cognition announced Devin Desktop as the next generation of Windsurf, emphasizing a shift from pair programming to agent management. It introduces an Agent Command Center, local/cloud agent management, and shared context through Spaces.",
+      "confidence": 0.95
+    },
+    {
+      "target": "Devin / Devin Desktop",
+      "title": "Windsurf is now Devin Desktop",
+      "source": "Devin",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-06-02",
+      "url": "https://devin.ai/blog/windsurf-is-now-devin-desktop",
+      "title_zh": "Windsurf 更名 Devin Desktop，并接入多种 Agent 协议",
+      "summary_zh": "Devin Desktop 支持 Agent Client Protocol，Codex、Claude Agent、OpenCode 和内部 Agent 可以进入同一工作台；同时发布 Devin Local，强调本地 Agent、token 效率提升和 subagent 支持。",
+      "summary": "Devin Desktop supports Agent Client Protocol so Codex, Claude Agent, OpenCode, and internal agents can run in the same command center. It also introduces Devin Local, a rewritten local agent with token-efficiency gains and subagent support.",
+      "confidence": 0.95
+    },
+    {
+      "target": "Manus",
+      "title": "Manus Help Center: Chat Mode vs Agent Mode",
+      "source": "Manus Help Center",
+      "source_type": "official",
+      "language": "en",
+      "published_at": "2026-03-16",
+      "url": "https://help.manus.im/en/articles/11711128-what-are-the-differences-between-chat-mode-and-agent-mode",
+      "title_zh": "Manus 基线：区分轻量 Chat Mode 与自主 Agent Mode",
+      "summary_zh": "Manus 将轻量对话和复杂自主任务区分为 Chat Mode 与 Agent Mode。Agent Mode 面向创建网站、幻灯片、视频和移动应用等复杂任务，可作为“全栈执行型 Agent”的基线参考。",
+      "summary": "Manus distinguishes lightweight Chat Mode from Agent Mode for autonomous complex tasks such as creating websites, slides, videos, and mobile apps. Manus 1.6 highlights improved planning, problem solving, mobile app development, and higher success rates.",
+      "confidence": 0.85
+    },
+    {
+      "target": "Manus",
+      "title": "Manus AI status and capability update for June 2026",
+      "source": "StackBuilt",
+      "source_type": "third_party",
+      "language": "en",
+      "published_at": "2026-06-05",
+      "url": "https://stackbuilt.co/blog/manus-ai-agent-current-status-2026",
+      "title_zh": "Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力",
+      "summary_zh": "第三方更新称 Manus 仍处于活跃状态，能力包括 Wide Research、Browser Operator、公开 API、团队计划和集成。由于不是官方来源，应作为线索处理，需要继续找官方或一手体验交叉验证。",
+      "summary": "Third-party June update says Manus remains live and active, with capabilities including Wide Research, Browser Operator, public API, team plans, and integrations. Treat as secondary evidence requiring official confirmation.",
+      "confidence": 0.6
+    }
+  ]
+}

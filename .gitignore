@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+*.tmp
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+
+# macOS Finder aliases accidentally created from local previews.
+*的替身
+
