@@ -151,6 +151,88 @@
     .priority-3 .signal-rank { background: var(--teal); }
     .signal-card h3, .review-card h3, .insight-card h3 { margin: 8px 0 8px; }
     .signal-card p, .review-card p, .insight-card p { margin: 0 0 10px; }
+    .media-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .media-strip.compact {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin: 12px 0 10px;
+    }
+    .media-strip.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .media-card a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #edf1f7;
+    }
+    .media-card figcaption {
+      display: grid;
+      gap: 4px;
+      padding: 10px 12px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .media-card figcaption span {
+      width: fit-content;
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .media-card figcaption strong {
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .media-card figcaption em {
+      font-style: normal;
+    }
+    .media-empty {
+      margin: 12px 0;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    .media-evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .media-evidence-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .media-evidence-card h3 {
+      margin: 8px 0 12px;
+    }
+    .media-evidence-card > p {
+      margin: 10px 0;
+    }
     .action-line, .review-suggestion {
       display: grid;
       gap: 2px;
@@ -503,6 +585,7 @@
       .hero-judgement p { font-size: 17px; }
       .decision-grid { grid-template-columns: 1fr; }
       .signal-card { grid-template-columns: 1fr; }
+      .media-strip, .media-evidence-grid { grid-template-columns: 1fr; }
       .viz-grid { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 120px 1fr 30px; }
       .timeline-item { grid-template-columns: 1fr; }
@@ -532,6 +615,7 @@
       <nav class="quick-nav">
         <a href="#today">今日判断</a>
         <a href="#signals">Top 信号</a>
+        <a href="#visuals">视觉证据</a>
         <a href="#insights">设计启发</a>
         <a href="#competitors">竞品变化</a>
         <a href="#matrix">能力矩阵</a>
@@ -569,12 +653,13 @@
                 </div>
                 <h3>Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</h3>
                 <p>多 Agent 正在从后台调度能力变成前台工作台对象，会影响任务看板、状态可视化和上下文共享。</p>
+
                 <div class="action-line"><strong>做方案发散</strong><span>讨论多 Agent 管理台、任务分派和并行状态。</span></div>
                 <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span><span class="chip">上下文/记忆管理</span></div>
                 <p class="source-link"><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">打开来源</a></p>
               </div>
             </article>
-            
+
             <article class="signal-card priority-2">
               <div class="signal-rank">Top 2</div>
               <div class="signal-body">
@@ -586,12 +671,24 @@
                 </div>
                 <h3>Devin Desktop：从结对编程转向 Agent 管理台</h3>
                 <p>多 Agent 正在从后台调度能力变成前台工作台对象，会影响任务看板、状态可视化和上下文共享。</p>
+                <div class="media-strip compact single">
+                <figure class="media-card">
+                  <a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cognition-cover.jpg" alt="Devin Desktop 发布封面" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Devin Desktop 发布封面</strong>
+                    <em>官方发布图用于标记 Devin 从结对编程产品转向本地/云端 Agent 管理工作台的定位变化。</em>
+                  </figcaption>
+                </figure>
+                </div>
                 <div class="action-line"><strong>做方案发散</strong><span>讨论多 Agent 管理台、任务分派和并行状态。</span></div>
                 <div class="tags"><span class="chip">多 Agent 协同</span><span class="chip">上下文/记忆管理</span></div>
                 <p class="source-link"><a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">打开来源</a></p>
               </div>
             </article>
-            
+
             <article class="signal-card priority-3">
               <div class="signal-rank">Top 3</div>
               <div class="signal-body">
@@ -603,6 +700,18 @@
                 </div>
                 <h3>Windsurf 更名 Devin Desktop，并接入多种 Agent 协议</h3>
                 <p>多 Agent 正在从后台调度能力变成前台工作台对象，会影响任务看板、状态可视化和上下文共享。</p>
+                <div class="media-strip compact single">
+                <figure class="media-card">
+                  <a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cover.jpg" alt="Windsurf 更名 Devin Desktop" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Windsurf 更名 Devin Desktop</strong>
+                    <em>官方封面用于确认品牌与产品形态变化，后续需要补充实际 Agent Command Center 界面截图。</em>
+                  </figcaption>
+                </figure>
+                </div>
                 <div class="action-line"><strong>做方案发散</strong><span>讨论多 Agent 管理台、任务分派和并行状态。</span></div>
                 <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span></div>
                 <p class="source-link"><a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">打开来源</a></p>
@@ -610,6 +719,99 @@
             </article>
             </div>
       </div>
+    </section>
+
+    <section id="visuals">
+      <div class="section-head">
+        <div>
+          <h2>视觉证据墙</h2>
+          <p>优先展示真实产品截图、官方视频缩略图、GIF 或录屏；每个媒体都保留来源和说明，方便设计师快速建立画面感。</p>
+        </div>
+      </div>
+      <div class="media-evidence-grid">
+            <article class="media-evidence-card">
+              <div class="evidence-meta">
+                <span class="badge high">高置信</span>
+                <span>Devin / Devin Desktop</span>
+                <span>2026-06-02</span>
+              </div>
+              <h3>Devin Desktop：从结对编程转向 Agent 管理台</h3>
+              <div class="media-strip single">
+                <figure class="media-card">
+                  <a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cognition-cover.jpg" alt="Devin Desktop 发布封面" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Devin Desktop 发布封面</strong>
+                    <em>官方发布图用于标记 Devin 从结对编程产品转向本地/云端 Agent 管理工作台的定位变化。</em>
+                  </figcaption>
+                </figure>
+                </div>
+              <p>Cognition 发布 Devin Desktop，定位为 Windsurf 的下一代形态。核心信号是从“和一个 Agent 结对编程”转向“管理多个本地/云端 Agent”，并通过 Agent Command Center 和 Spaces 共享上下文。</p>
+              <div class="tags"><span class="chip">多 Agent 协同</span><span class="chip">上下文/记忆管理</span></div>
+              <p class="source-link"><a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">查看原始来源</a></p>
+            </article>
+
+            <article class="media-evidence-card">
+              <div class="evidence-meta">
+                <span class="badge high">高置信</span>
+                <span>Devin / Devin Desktop</span>
+                <span>2026-06-02</span>
+              </div>
+              <h3>Windsurf 更名 Devin Desktop，并接入多种 Agent 协议</h3>
+              <div class="media-strip single">
+                <figure class="media-card">
+                  <a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cover.jpg" alt="Windsurf 更名 Devin Desktop" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Windsurf 更名 Devin Desktop</strong>
+                    <em>官方封面用于确认品牌与产品形态变化，后续需要补充实际 Agent Command Center 界面截图。</em>
+                  </figcaption>
+                </figure>
+                </div>
+              <p>Devin Desktop 支持 Agent Client Protocol，Codex、Claude Agent、OpenCode 和内部 Agent 可以进入同一工作台；同时发布 Devin Local，强调本地 Agent、token 效率提升和 subagent 支持。</p>
+              <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span></div>
+              <p class="source-link"><a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">查看原始来源</a></p>
+            </article>
+
+            <article class="media-evidence-card">
+              <div class="evidence-meta">
+                <span class="badge high">高置信</span>
+                <span>Cursor</span>
+                <span>2026-06-05</span>
+              </div>
+              <h3>Cursor Design Mode 支持多选 UI 元素与语音输入</h3>
+              <div class="media-strip">
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#multi-select-elements" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-multiselect.jpg" alt="多选 UI 元素" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>多选 UI 元素</strong>
+                    <em>官方演示显示用户可在浏览器里同时选择多个界面元素，让 Agent 基于元素关系和周边布局执行修改。</em>
+                  </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#voice-input" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-voice.jpg" alt="运行中语音补充意图" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>运行中语音补充意图</strong>
+                    <em>官方演示显示麦克风入口在 Agent 运行时仍可用，用户可以边看执行边追加下一步修改意图。</em>
+                  </figcaption>
+                </figure>
+                </div>
+              <p>Cursor 浏览器中的 Design Mode 已支持同时选择多个 UI 元素，并可在 Agent 运行时用语音补充意图。Agent 能看到所选元素、代码、周边布局和视觉关系，这对设计团队的“指哪改哪”交互很有参考价值。</p>
+              <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">浏览器/电脑操作</span><span class="chip">设计/原型生成</span></div>
+              <p class="source-link"><a href="https://cursor.com/changelog/design-mode-improvements" target="_blank" rel="noreferrer">查看原始来源</a></p>
+            </article>
+            </div>
     </section>
 
     <section id="insights">
@@ -626,9 +828,9 @@
               <p><strong>观察：</strong>浏览器/电脑操作能力越强，用户越需要知道 Agent 正在看什么、做什么、下一步是什么。</p>
               <p><strong>设计启发：</strong>执行轨迹、权限确认、失败恢复和人工接管不应是异常流程，而应成为主流程能力。</p>
               <p><strong>本周动作：</strong>定义一套浏览器操作的权限和接管组件。</p>
-              <ul class="evidence-links"><li><strong>Cursor</strong>：<a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">Cursor Design Mode 支持多选 UI 元素与语音输入</a></li><li><strong>Manus</strong>：<a href="https://stackbuilt.co/blog/manus-ai-agent-current-status-2026" target="_blank" rel="noreferrer">Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力</a></li></ul>
+              <ul class="evidence-links"><li><strong>Cursor</strong>：<a href="https://cursor.com/changelog/design-mode-improvements" target="_blank" rel="noreferrer">Cursor Design Mode 支持多选 UI 元素与语音输入</a></li><li><strong>Manus</strong>：<a href="https://stackbuilt.co/blog/manus-ai-agent-current-status-2026" target="_blank" rel="noreferrer">Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力</a></li></ul>
             </article>
-            
+
             <article class="insight-card">
               <div class="insight-label">多 Agent 协同</div>
               <h3>多 Agent 管理台</h3>
@@ -637,7 +839,7 @@
               <p><strong>本周动作：</strong>画一版多 Agent 任务看板和状态流转图。</p>
               <ul class="evidence-links"><li><strong>Cursor</strong>：<a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</a></li><li><strong>Devin / Devin Desktop</strong>：<a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">Devin Desktop：从结对编程转向 Agent 管理台</a></li></ul>
             </article>
-            
+
             <article class="insight-card">
               <div class="insight-label">长任务/工作流</div>
               <h3>长任务过程感</h3>
@@ -646,7 +848,7 @@
               <p><strong>本周动作：</strong>补一版长任务进度与纠偏机制。</p>
               <ul class="evidence-links"><li><strong>OpenAI Codex</strong>：<a href="https://openai.com/index/codex-for-every-role-tool-workflow/" target="_blank" rel="noreferrer">Codex 从代码 Agent 扩展到多角色工作流</a></li></ul>
             </article>
-            
+
             <article class="insight-card">
               <div class="insight-label">设计/原型生成</div>
               <h3>指向式设计批注</h3>
@@ -655,7 +857,7 @@
               <p><strong>本周动作：</strong>做一版选区批注/语音补充的交互小样。</p>
               <ul class="evidence-links"><li><strong>OpenAI Codex</strong>：<a href="https://openai.com/index/codex-for-every-role-tool-workflow/" target="_blank" rel="noreferrer">Codex 从代码 Agent 扩展到多角色工作流</a></li><li><strong>Cursor</strong>：<a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">Cursor Canvas 支持 Design Mode，并展示上下文使用报告</a></li></ul>
             </article>
-            
+
             <article class="insight-card">
               <div class="insight-label">工具生态/插件</div>
               <h3>工具生态产品化</h3>
@@ -664,7 +866,7 @@
               <p><strong>本周动作：</strong>整理工具调用卡片和授权弹窗的设计规范。</p>
               <ul class="evidence-links"><li><strong>Cursor</strong>：<a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</a></li><li><strong>Devin / Devin Desktop</strong>：<a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">Windsurf 更名 Devin Desktop，并接入多种 Agent 协议</a></li></ul>
             </article>
-            
+
             <article class="insight-card">
               <div class="insight-label">企业治理/权限</div>
               <h3>团队治理前置</h3>
@@ -673,7 +875,7 @@
               <p><strong>本周动作：</strong>把治理能力加入团队版 Agent 的体验清单。</p>
               <ul class="evidence-links"><li><strong>Claude / Claude Code</strong>：<a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noreferrer">Claude 强化企业角色与管理权限</a></li></ul>
             </article>
-            
+
             <article class="insight-card">
               <div class="insight-label">上下文/记忆管理</div>
               <h3>上下文可管理</h3>
@@ -704,7 +906,7 @@
                 <p>重点看 annotations、Sites、canvas 等可交互产物交付方式。</p>
               </div>
               <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">设计/原型生成</span><span class="chip">工具生态/插件</span><span class="chip">长任务/工作流</span></div>
-              
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge high">高置信</span>
@@ -713,13 +915,14 @@
                   </div>
                   <h4>Codex 从代码 Agent 扩展到多角色工作流</h4>
                   <p>OpenAI 发布面向不同角色的 Codex 插件、可托管交互网站/应用的 Sites，以及可在产物上精准标注修改的 annotations。信号是：Codex 正从“写代码”扩展到产品、设计、运营等跨职能知识工作。</p>
+
                   <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">长任务/工作流</span><span class="chip">设计/原型生成</span><span class="chip">工具生态/插件</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Codex for every role, tool, and workflow</strong></p><p>OpenAI introduced role-specific Codex plugins, Sites for hosted interactive websites/apps, and annotations for precise in-place refinement. The product direction expands Codex from coding into cross-functional knowledge work, including product design and creative production.</p></details>
                   <p class="source-link"><a href="https://openai.com/index/codex-for-every-role-tool-workflow/" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
                 <details class="baseline"><summary>历史基线/补充证据</summary><ul><li>Codex 近期基线：远程控制与 Computer Use 能力 <span class="muted">(2026-05-29)</span> <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noreferrer">来源</a></li></ul></details>
             </section>
-            
+
             <section class="target-card">
               <div class="target-head">
                 <h3>Claude / Claude Code</h3>
@@ -730,7 +933,7 @@
                 <p>重点看角色、权限、审计和敏感操作边界。</p>
               </div>
               <div class="tags"><span class="chip">企业治理/权限</span></div>
-              
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge high">高置信</span>
@@ -739,13 +942,14 @@
                   </div>
                   <h4>Claude 强化企业角色与管理权限</h4>
                   <p>Anthropic 扩展了企业自定义角色，成员可以在不是 owner 的情况下访问账单或隐私管理能力。这不是 Agent 自主性的直接升级，但说明企业级 Agent 产品正在补治理、权限和管理体验。</p>
+
                   <div class="tags"><span class="chip">企业治理/权限</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Claude release notes: Enterprise custom admin roles</strong></p><p>Anthropic extended custom roles with admin permissions so enterprise members can access billing or privacy administration without being owners. The signal is less about agent autonomy and more about enterprise governance around agent deployment.</p></details>
                   <p class="source-link"><a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
                 <details class="baseline"><summary>历史基线/补充证据</summary><ul><li>Claude Computer Use 基线：可操作屏幕、文件与开发工具 <span class="muted">(2026-03-23)</span> <a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noreferrer">来源</a></li></ul></details>
             </section>
-            
+
             <section class="target-card">
               <div class="target-head">
                 <h3>Manus</h3>
@@ -756,7 +960,7 @@
                 <p>当前主要来自第三方或低置信来源，需要补官方信息或一手体验后再进入结论。</p>
               </div>
               <div class="tags"><span class="chip">浏览器/电脑操作</span><span class="chip">代码/研发 Agent</span><span class="chip">设计/原型生成</span></div>
-              
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge low">待复核</span>
@@ -765,13 +969,14 @@
                   </div>
                   <h4>Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力</h4>
                   <p>第三方更新称 Manus 仍处于活跃状态，能力包括 Wide Research、Browser Operator、公开 API、团队计划和集成。由于不是官方来源，应作为线索处理，需要继续找官方或一手体验交叉验证。</p>
+
                   <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">浏览器/电脑操作</span><span class="chip">设计/原型生成</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Manus AI status and capability update for June 2026</strong></p><p>Third-party June update says Manus remains live and active, with capabilities including Wide Research, Browser Operator, public API, team plans, and integrations. Treat as secondary evidence requiring official confirmation.</p></details>
                   <p class="source-link"><a href="https://stackbuilt.co/blog/manus-ai-agent-current-status-2026" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
                 <details class="baseline"><summary>历史基线/补充证据</summary><ul><li>Manus 基线：区分轻量 Chat Mode 与自主 Agent Mode <span class="muted">(2026-03-16)</span> <a href="https://help.manus.im/en/articles/11711128-what-are-the-differences-between-chat-mode-and-agent-mode" target="_blank" rel="noreferrer">来源</a></li></ul></details>
             </section>
-            
+
             <section class="target-card">
               <div class="target-head">
                 <h3>Devin / Devin Desktop</h3>
@@ -782,7 +987,7 @@
                 <p>重点看任务分派、并行状态、本地/云端 Agent 管理和共享上下文。</p>
               </div>
               <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">上下文/记忆管理</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span></div>
-              
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge high">高置信</span>
@@ -791,11 +996,23 @@
                   </div>
                   <h4>Devin Desktop：从结对编程转向 Agent 管理台</h4>
                   <p>Cognition 发布 Devin Desktop，定位为 Windsurf 的下一代形态。核心信号是从“和一个 Agent 结对编程”转向“管理多个本地/云端 Agent”，并通过 Agent Command Center 和 Spaces 共享上下文。</p>
+                  <div class="media-strip compact single">
+                <figure class="media-card">
+                  <a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cognition-cover.jpg" alt="Devin Desktop 发布封面" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Devin Desktop 发布封面</strong>
+                    <em>官方发布图用于标记 Devin 从结对编程产品转向本地/云端 Agent 管理工作台的定位变化。</em>
+                  </figcaption>
+                </figure>
+                </div>
                   <div class="tags"><span class="chip">多 Agent 协同</span><span class="chip">上下文/记忆管理</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Introducing Devin Desktop</strong></p><p>Cognition announced Devin Desktop as the next generation of Windsurf, emphasizing a shift from pair programming to agent management. It introduces an Agent Command Center, local/cloud agent management, and shared context through Spaces.</p></details>
                   <p class="source-link"><a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
-                
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge high">高置信</span>
@@ -804,13 +1021,25 @@
                   </div>
                   <h4>Windsurf 更名 Devin Desktop，并接入多种 Agent 协议</h4>
                   <p>Devin Desktop 支持 Agent Client Protocol，Codex、Claude Agent、OpenCode 和内部 Agent 可以进入同一工作台；同时发布 Devin Local，强调本地 Agent、token 效率提升和 subagent 支持。</p>
+                  <div class="media-strip compact single">
+                <figure class="media-card">
+                  <a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cover.jpg" alt="Windsurf 更名 Devin Desktop" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Windsurf 更名 Devin Desktop</strong>
+                    <em>官方封面用于确认品牌与产品形态变化，后续需要补充实际 Agent Command Center 界面截图。</em>
+                  </figcaption>
+                </figure>
+                </div>
                   <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Windsurf is now Devin Desktop</strong></p><p>Devin Desktop supports Agent Client Protocol so Codex, Claude Agent, OpenCode, and internal agents can run in the same command center. It also introduces Devin Local, a rewritten local agent with token-efficiency gains and subagent support.</p></details>
                   <p class="source-link"><a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
-                
+
             </section>
-            
+
             <section class="target-card">
               <div class="target-head">
                 <h3>Cursor</h3>
@@ -821,7 +1050,7 @@
                 <p>重点看任务分派、并行状态、本地/云端 Agent 管理和共享上下文。</p>
               </div>
               <div class="tags"><span class="chip">浏览器/电脑操作</span><span class="chip">代码/研发 Agent</span><span class="chip">设计/原型生成</span><span class="chip">上下文/记忆管理</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span></div>
-              
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge high">高置信</span>
@@ -830,11 +1059,12 @@
                   </div>
                   <h4>Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</h4>
                   <p>Cursor SDK 增加 custom tools、本地 tool call 自动审查、JSONL/custom stores，以及可任意深度嵌套的 subagents。信号是：Agent 编排正在产品化，权限门、状态持久化和工具审查会成为体验重点。</p>
+
                   <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span><span class="chip">上下文/记忆管理</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Cursor SDK: custom stores, custom tools, auto-review, nested subagents</strong></p><p>Cursor SDK added custom tools, local auto-review for tool calls, JSONL/custom stores, and subagents nested to any depth. The signal is a move toward production-grade agent orchestration with explicit permission gates and persistent state.</p></details>
                   <p class="source-link"><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
-                
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge high">高置信</span>
@@ -843,11 +1073,12 @@
                   </div>
                   <h4>Cursor Canvas 支持 Design Mode，并展示上下文使用报告</h4>
                   <p>Cursor 将 Design Mode 带入 canvas，并增加交互式上下文使用报告，解释 tokens 被系统提示、工具、规则、skills 等部分如何消耗。它提供了一个可视化调试 Agent 行为的界面。</p>
+
                   <div class="tags"><span class="chip">设计/原型生成</span><span class="chip">工具生态/插件</span><span class="chip">上下文/记忆管理</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Cursor Canvas Design Mode and Context Usage Report</strong></p><p>Cursor brought Design Mode into canvases and added an interactive context usage report that explains where tokens go across system prompt, tools, rules, skills, and other context. This gives users a visible debug surface for agent behavior.</p></details>
                   <p class="source-link"><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
-                
+
                 <article class="mini-evidence">
                   <div class="evidence-meta">
                     <span class="badge high">高置信</span>
@@ -856,11 +1087,34 @@
                   </div>
                   <h4>Cursor Design Mode 支持多选 UI 元素与语音输入</h4>
                   <p>Cursor 浏览器中的 Design Mode 已支持同时选择多个 UI 元素，并可在 Agent 运行时用语音补充意图。Agent 能看到所选元素、代码、周边布局和视觉关系，这对设计团队的“指哪改哪”交互很有参考价值。</p>
+                  <div class="media-strip compact">
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#multi-select-elements" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-multiselect.jpg" alt="多选 UI 元素" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>多选 UI 元素</strong>
+                    <em>官方演示显示用户可在浏览器里同时选择多个界面元素，让 Agent 基于元素关系和周边布局执行修改。</em>
+                  </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#voice-input" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-voice.jpg" alt="运行中语音补充意图" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>运行中语音补充意图</strong>
+                    <em>官方演示显示麦克风入口在 Agent 运行时仍可用，用户可以边看执行边追加下一步修改意图。</em>
+                  </figcaption>
+                </figure>
+                </div>
                   <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">浏览器/电脑操作</span><span class="chip">设计/原型生成</span></div>
                   <details class="original"><summary>英文原文 / Source text</summary><p><strong>Cursor 3.7: Design Mode improvements</strong></p><p>Cursor Design Mode in the browser now supports selecting multiple UI elements and voice input while the agent is running. The agent sees selected elements, code, surrounding layout, and visual relationships, which is directly relevant to design-team interaction patterns.</p></details>
-                  <p class="source-link"><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">查看证据原文</a></p>
+                  <p class="source-link"><a href="https://cursor.com/changelog/design-mode-improvements" target="_blank" rel="noreferrer">查看证据原文</a></p>
                 </article>
-                
+
             </section>
             </div>
     </section>
@@ -914,6 +1168,7 @@
               </div>
               <h3>Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</h3>
               <p>多 Agent 正在从后台调度能力变成前台工作台对象，会影响任务看板、状态可视化和上下文共享。</p>
+
               <div class="review-suggestion"><strong>推荐动作：做方案发散</strong><span>讨论多 Agent 管理台、任务分派和并行状态。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>9</span><span class="dim"><strong>新颖性</strong>9</span><span class="dim"><strong>可信度</strong>10</span><span class="dim"><strong>可行动性</strong>8</span><span class="dim"><strong>复用价值</strong>8</span></div>
               <div class="review-controls">
@@ -928,7 +1183,7 @@
               </div>
               <label class="take-note">我的判断<textarea placeholder="我理解了什么、不同意什么、下一步要做什么"></textarea></label>
             </article>
-            
+
             <article class="review-card" data-evidence-id="89e68e789fa9">
               <div class="review-top">
                 <span class="badge high">高置信</span>
@@ -936,6 +1191,18 @@
               </div>
               <h3>Devin Desktop：从结对编程转向 Agent 管理台</h3>
               <p>多 Agent 正在从后台调度能力变成前台工作台对象，会影响任务看板、状态可视化和上下文共享。</p>
+              <div class="media-strip compact single">
+                <figure class="media-card">
+                  <a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cognition-cover.jpg" alt="Devin Desktop 发布封面" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Devin Desktop 发布封面</strong>
+                    <em>官方发布图用于标记 Devin 从结对编程产品转向本地/云端 Agent 管理工作台的定位变化。</em>
+                  </figcaption>
+                </figure>
+                </div>
               <div class="review-suggestion"><strong>推荐动作：做方案发散</strong><span>讨论多 Agent 管理台、任务分派和并行状态。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>9</span><span class="dim"><strong>新颖性</strong>9</span><span class="dim"><strong>可信度</strong>10</span><span class="dim"><strong>可行动性</strong>8</span><span class="dim"><strong>复用价值</strong>8</span></div>
               <div class="review-controls">
@@ -950,7 +1217,7 @@
               </div>
               <label class="take-note">我的判断<textarea placeholder="我理解了什么、不同意什么、下一步要做什么"></textarea></label>
             </article>
-            
+
             <article class="review-card" data-evidence-id="1183a089702e">
               <div class="review-top">
                 <span class="badge high">高置信</span>
@@ -958,6 +1225,18 @@
               </div>
               <h3>Windsurf 更名 Devin Desktop，并接入多种 Agent 协议</h3>
               <p>多 Agent 正在从后台调度能力变成前台工作台对象，会影响任务看板、状态可视化和上下文共享。</p>
+              <div class="media-strip compact single">
+                <figure class="media-card">
+                  <a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/devin-desktop-cover.jpg" alt="Windsurf 更名 Devin Desktop" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>官方封面</span>
+                    <strong>Windsurf 更名 Devin Desktop</strong>
+                    <em>官方封面用于确认品牌与产品形态变化，后续需要补充实际 Agent Command Center 界面截图。</em>
+                  </figcaption>
+                </figure>
+                </div>
               <div class="review-suggestion"><strong>推荐动作：做方案发散</strong><span>讨论多 Agent 管理台、任务分派和并行状态。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>9</span><span class="dim"><strong>新颖性</strong>9</span><span class="dim"><strong>可信度</strong>10</span><span class="dim"><strong>可行动性</strong>8</span><span class="dim"><strong>复用价值</strong>8</span></div>
               <div class="review-controls">
@@ -972,7 +1251,7 @@
               </div>
               <label class="take-note">我的判断<textarea placeholder="我理解了什么、不同意什么、下一步要做什么"></textarea></label>
             </article>
-            
+
             <article class="review-card" data-evidence-id="5ae32ce5af2c">
               <div class="review-top">
                 <span class="badge high">高置信</span>
@@ -980,6 +1259,7 @@
               </div>
               <h3>Codex 从代码 Agent 扩展到多角色工作流</h3>
               <p>Agent 交付物正在从代码扩展到可交互原型，设计协同入口会前移。</p>
+
               <div class="review-suggestion"><strong>推荐动作：转设计议题</strong><span>拆成可框选、可接管、可预览的交互方案。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>8</span><span class="dim"><strong>新颖性</strong>9</span><span class="dim"><strong>可信度</strong>10</span><span class="dim"><strong>可行动性</strong>8</span><span class="dim"><strong>复用价值</strong>8</span></div>
               <div class="review-controls">
@@ -994,7 +1274,7 @@
               </div>
               <label class="take-note">我的判断<textarea placeholder="我理解了什么、不同意什么、下一步要做什么"></textarea></label>
             </article>
-            
+
             <article class="review-card" data-evidence-id="7d393334e969">
               <div class="review-top">
                 <span class="badge low">待复核</span>
@@ -1002,6 +1282,7 @@
               </div>
               <h3>Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力</h3>
               <p>它把用户意图从长 prompt 拉回到可见界面对象，适合设计团队借鉴“指哪改哪”的交互。</p>
+
               <div class="review-suggestion"><strong>推荐动作：继续核验</strong><span>先补官方来源或一手体验，再进入结论。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>7</span><span class="dim"><strong>新颖性</strong>9</span><span class="dim"><strong>可信度</strong>6</span><span class="dim"><strong>可行动性</strong>5</span><span class="dim"><strong>复用价值</strong>8</span></div>
               <div class="review-controls">
@@ -1016,7 +1297,7 @@
               </div>
               <label class="take-note">我的判断<textarea placeholder="我理解了什么、不同意什么、下一步要做什么"></textarea></label>
             </article>
-            
+
             <article class="review-card" data-evidence-id="2ceb0606fcdd">
               <div class="review-top">
                 <span class="badge high">高置信</span>
@@ -1024,6 +1305,7 @@
               </div>
               <h3>Cursor Canvas 支持 Design Mode，并展示上下文使用报告</h3>
               <p>Agent 交付物正在从代码扩展到可交互原型，设计协同入口会前移。</p>
+
               <div class="review-suggestion"><strong>推荐动作：转设计议题</strong><span>拆成可框选、可接管、可预览的交互方案。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>7</span><span class="dim"><strong>新颖性</strong>9</span><span class="dim"><strong>可信度</strong>10</span><span class="dim"><strong>可行动性</strong>8</span><span class="dim"><strong>复用价值</strong>8</span></div>
               <div class="review-controls">
@@ -1038,14 +1320,37 @@
               </div>
               <label class="take-note">我的判断<textarea placeholder="我理解了什么、不同意什么、下一步要做什么"></textarea></label>
             </article>
-            
-            <article class="review-card" data-evidence-id="2ceb0606fcdd">
+
+            <article class="review-card" data-evidence-id="8de08b348102">
               <div class="review-top">
                 <span class="badge high">高置信</span>
-                <span class="muted">2ceb0606fcdd</span>
+                <span class="muted">8de08b348102</span>
               </div>
               <h3>Cursor Design Mode 支持多选 UI 元素与语音输入</h3>
               <p>它把用户意图从长 prompt 拉回到可见界面对象，适合设计团队借鉴“指哪改哪”的交互。</p>
+              <div class="media-strip compact">
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#multi-select-elements" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-multiselect.jpg" alt="多选 UI 元素" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>多选 UI 元素</strong>
+                    <em>官方演示显示用户可在浏览器里同时选择多个界面元素，让 Agent 基于元素关系和周边布局执行修改。</em>
+                  </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#voice-input" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-voice.jpg" alt="运行中语音补充意图" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>运行中语音补充意图</strong>
+                    <em>官方演示显示麦克风入口在 Agent 运行时仍可用，用户可以边看执行边追加下一步修改意图。</em>
+                  </figcaption>
+                </figure>
+                </div>
               <div class="review-suggestion"><strong>推荐动作：转设计议题</strong><span>拆成可框选、可接管、可预览的交互方案。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>6</span><span class="dim"><strong>新颖性</strong>9</span><span class="dim"><strong>可信度</strong>10</span><span class="dim"><strong>可行动性</strong>8</span><span class="dim"><strong>复用价值</strong>8</span></div>
               <div class="review-controls">
@@ -1060,7 +1365,7 @@
               </div>
               <label class="take-note">我的判断<textarea placeholder="我理解了什么、不同意什么、下一步要做什么"></textarea></label>
             </article>
-            
+
             <article class="review-card" data-evidence-id="f0a205f33a81">
               <div class="review-top">
                 <span class="badge high">高置信</span>
@@ -1068,6 +1373,7 @@
               </div>
               <h3>Claude 强化企业角色与管理权限</h3>
               <p>企业级 Agent 的瓶颈不只是能力，而是治理、权限和组织内可控部署。</p>
+
               <div class="review-suggestion"><strong>推荐动作：纳入治理清单</strong><span>补充角色、权限、审计和敏感操作边界。</span></div>
               <div class="dimensions"><span class="dim"><strong>相关性</strong>4</span><span class="dim"><strong>新颖性</strong>8</span><span class="dim"><strong>可信度</strong>9</span><span class="dim"><strong>可行动性</strong>6</span><span class="dim"><strong>复用价值</strong>6</span></div>
               <div class="review-controls">
@@ -1103,9 +1409,9 @@
       <div class="table-wrap">
         <table class="evidence-table">
           <thead>
-            <tr><th>状态</th><th>竞品</th><th>标题</th><th>来源类型</th><th>日期</th><th>标签</th><th>评分</th><th>链接</th></tr>
+            <tr><th>状态</th><th>竞品</th><th>标题</th><th>来源类型</th><th>日期</th><th>标签</th><th>媒体</th><th>评分</th><th>链接</th></tr>
           </thead>
-          <tbody><tr><td>窗口内</td><td>Cursor</td><td>Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</td><td>官方</td><td>2026-06-04</td><td>代码/研发 Agent, 多 Agent 协同, 工具生态/插件, 上下文/记忆管理</td><td>18.55</td><td><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Devin / Devin Desktop</td><td>Devin Desktop：从结对编程转向 Agent 管理台</td><td>官方</td><td>2026-06-02</td><td>多 Agent 协同, 上下文/记忆管理</td><td>18.45</td><td><a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Devin / Devin Desktop</td><td>Windsurf 更名 Devin Desktop，并接入多种 Agent 协议</td><td>官方</td><td>2026-06-02</td><td>代码/研发 Agent, 多 Agent 协同, 工具生态/插件</td><td>18.25</td><td><a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>OpenAI Codex</td><td>Codex 从代码 Agent 扩展到多角色工作流</td><td>官方</td><td>2026-06-02</td><td>代码/研发 Agent, 长任务/工作流, 设计/原型生成, 工具生态/插件</td><td>16.05</td><td><a href="https://openai.com/index/codex-for-every-role-tool-workflow/" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Manus</td><td>Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力</td><td>第三方</td><td>2026-06-05</td><td>代码/研发 Agent, 浏览器/电脑操作, 设计/原型生成</td><td>13.7</td><td><a href="https://stackbuilt.co/blog/manus-ai-agent-current-status-2026" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Cursor</td><td>Cursor Canvas 支持 Design Mode，并展示上下文使用报告</td><td>官方</td><td>2026-06-04</td><td>设计/原型生成, 工具生态/插件, 上下文/记忆管理</td><td>13.25</td><td><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Cursor</td><td>Cursor Design Mode 支持多选 UI 元素与语音输入</td><td>官方</td><td>2026-06-05</td><td>代码/研发 Agent, 浏览器/电脑操作, 设计/原型生成</td><td>12.25</td><td><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Claude / Claude Code</td><td>Claude 强化企业角色与管理权限</td><td>官方</td><td>2026-06-02</td><td>企业治理/权限</td><td>7.0</td><td><a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>基线/待确认</td><td>Claude / Claude Code</td><td>Claude Computer Use 基线：可操作屏幕、文件与开发工具</td><td>官方</td><td>2026-03-23</td><td>代码/研发 Agent, 浏览器/电脑操作, 工具生态/插件</td><td>13.15</td><td><a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>基线/待确认</td><td>Manus</td><td>Manus 基线：区分轻量 Chat Mode 与自主 Agent Mode</td><td>官方</td><td>2026-03-16</td><td>代码/研发 Agent, 长任务/工作流, 设计/原型生成</td><td>11.65</td><td><a href="https://help.manus.im/en/articles/11711128-what-are-the-differences-between-chat-mode-and-agent-mode" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>基线/待确认</td><td>OpenAI Codex</td><td>Codex 近期基线：远程控制与 Computer Use 能力</td><td>官方</td><td>2026-05-29</td><td>代码/研发 Agent, 浏览器/电脑操作, 长任务/工作流, 上下文/记忆管理</td><td>11.6</td><td><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noreferrer">打开</a></td></tr></tbody>
+          <tbody><tr><td>窗口内</td><td>Cursor</td><td>Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</td><td>官方</td><td>2026-06-04</td><td>代码/研发 Agent, 多 Agent 协同, 工具生态/插件, 上下文/记忆管理</td><td>-</td><td>18.55</td><td><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Devin / Devin Desktop</td><td>Devin Desktop：从结对编程转向 Agent 管理台</td><td>官方</td><td>2026-06-02</td><td>多 Agent 协同, 上下文/记忆管理</td><td>1</td><td>18.45</td><td><a href="https://cognition.ai/blog/introducing-devin-desktop" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Devin / Devin Desktop</td><td>Windsurf 更名 Devin Desktop，并接入多种 Agent 协议</td><td>官方</td><td>2026-06-02</td><td>代码/研发 Agent, 多 Agent 协同, 工具生态/插件</td><td>1</td><td>18.25</td><td><a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>OpenAI Codex</td><td>Codex 从代码 Agent 扩展到多角色工作流</td><td>官方</td><td>2026-06-02</td><td>代码/研发 Agent, 长任务/工作流, 设计/原型生成, 工具生态/插件</td><td>-</td><td>16.05</td><td><a href="https://openai.com/index/codex-for-every-role-tool-workflow/" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Manus</td><td>Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力</td><td>第三方</td><td>2026-06-05</td><td>代码/研发 Agent, 浏览器/电脑操作, 设计/原型生成</td><td>-</td><td>13.7</td><td><a href="https://stackbuilt.co/blog/manus-ai-agent-current-status-2026" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Cursor</td><td>Cursor Canvas 支持 Design Mode，并展示上下文使用报告</td><td>官方</td><td>2026-06-04</td><td>设计/原型生成, 工具生态/插件, 上下文/记忆管理</td><td>-</td><td>13.25</td><td><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Cursor</td><td>Cursor Design Mode 支持多选 UI 元素与语音输入</td><td>官方</td><td>2026-06-05</td><td>代码/研发 Agent, 浏览器/电脑操作, 设计/原型生成</td><td>2</td><td>12.25</td><td><a href="https://cursor.com/changelog/design-mode-improvements" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>窗口内</td><td>Claude / Claude Code</td><td>Claude 强化企业角色与管理权限</td><td>官方</td><td>2026-06-02</td><td>企业治理/权限</td><td>-</td><td>7.0</td><td><a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>基线/待确认</td><td>Claude / Claude Code</td><td>Claude Computer Use 基线：可操作屏幕、文件与开发工具</td><td>官方</td><td>2026-03-23</td><td>代码/研发 Agent, 浏览器/电脑操作, 工具生态/插件</td><td>-</td><td>13.15</td><td><a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>基线/待确认</td><td>Manus</td><td>Manus 基线：区分轻量 Chat Mode 与自主 Agent Mode</td><td>官方</td><td>2026-03-16</td><td>代码/研发 Agent, 长任务/工作流, 设计/原型生成</td><td>-</td><td>11.65</td><td><a href="https://help.manus.im/en/articles/11711128-what-are-the-differences-between-chat-mode-and-agent-mode" target="_blank" rel="noreferrer">打开</a></td></tr><tr><td>基线/待确认</td><td>OpenAI Codex</td><td>Codex 近期基线：远程控制与 Computer Use 能力</td><td>官方</td><td>2026-05-29</td><td>代码/研发 Agent, 浏览器/电脑操作, 长任务/工作流, 上下文/记忆管理</td><td>-</td><td>11.6</td><td><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noreferrer">打开</a></td></tr></tbody>
         </table>
       </div>
     </details>

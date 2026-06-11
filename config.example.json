@@ -125,11 +125,27 @@
       "source_type": "official",
       "language": "en",
       "published_at": "2026-06-05",
-      "url": "https://cursor.com/changelog",
+      "url": "https://cursor.com/changelog/design-mode-improvements",
       "title_zh": "Cursor Design Mode 支持多选 UI 元素与语音输入",
       "summary_zh": "Cursor 浏览器中的 Design Mode 已支持同时选择多个 UI 元素，并可在 Agent 运行时用语音补充意图。Agent 能看到所选元素、代码、周边布局和视觉关系，这对设计团队的“指哪改哪”交互很有参考价值。",
       "summary": "Cursor Design Mode in the browser now supports selecting multiple UI elements and voice input while the agent is running. The agent sees selected elements, code, surrounding layout, and visual relationships, which is directly relevant to design-team interaction patterns.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "media": [
+        {
+          "type": "video_thumbnail",
+          "url": "assets/media/cursor-design-mode-multiselect.jpg",
+          "source_url": "https://cursor.com/changelog/design-mode-improvements#multi-select-elements",
+          "title_zh": "多选 UI 元素",
+          "caption_zh": "官方演示显示用户可在浏览器里同时选择多个界面元素，让 Agent 基于元素关系和周边布局执行修改。"
+        },
+        {
+          "type": "video_thumbnail",
+          "url": "assets/media/cursor-design-mode-voice.jpg",
+          "source_url": "https://cursor.com/changelog/design-mode-improvements#voice-input",
+          "title_zh": "运行中语音补充意图",
+          "caption_zh": "官方演示显示麦克风入口在 Agent 运行时仍可用，用户可以边看执行边追加下一步修改意图。"
+        }
+      ]
     },
     {
       "target": "Cursor",
@@ -168,7 +184,16 @@
       "title_zh": "Devin Desktop：从结对编程转向 Agent 管理台",
       "summary_zh": "Cognition 发布 Devin Desktop，定位为 Windsurf 的下一代形态。核心信号是从“和一个 Agent 结对编程”转向“管理多个本地/云端 Agent”，并通过 Agent Command Center 和 Spaces 共享上下文。",
       "summary": "Cognition announced Devin Desktop as the next generation of Windsurf, emphasizing a shift from pair programming to agent management. It introduces an Agent Command Center, local/cloud agent management, and shared context through Spaces.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "media": [
+        {
+          "type": "official_cover",
+          "url": "assets/media/devin-desktop-cognition-cover.jpg",
+          "source_url": "https://cognition.ai/blog/introducing-devin-desktop",
+          "title_zh": "Devin Desktop 发布封面",
+          "caption_zh": "官方发布图用于标记 Devin 从结对编程产品转向本地/云端 Agent 管理工作台的定位变化。"
+        }
+      ]
     },
     {
       "target": "Devin / Devin Desktop",
@@ -181,7 +206,16 @@
       "title_zh": "Windsurf 更名 Devin Desktop，并接入多种 Agent 协议",
       "summary_zh": "Devin Desktop 支持 Agent Client Protocol，Codex、Claude Agent、OpenCode 和内部 Agent 可以进入同一工作台；同时发布 Devin Local，强调本地 Agent、token 效率提升和 subagent 支持。",
       "summary": "Devin Desktop supports Agent Client Protocol so Codex, Claude Agent, OpenCode, and internal agents can run in the same command center. It also introduces Devin Local, a rewritten local agent with token-efficiency gains and subagent support.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "media": [
+        {
+          "type": "official_cover",
+          "url": "assets/media/devin-desktop-cover.jpg",
+          "source_url": "https://devin.ai/blog/windsurf-is-now-devin-desktop",
+          "title_zh": "Windsurf 更名 Devin Desktop",
+          "caption_zh": "官方封面用于确认品牌与产品形态变化，后续需要补充实际 Agent Command Center 界面截图。"
+        }
+      ]
     },
     {
       "target": "Manus",

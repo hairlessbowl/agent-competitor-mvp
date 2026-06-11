@@ -8,6 +8,7 @@
 - `config.example.json`：示例信源、竞品、标签和人工证据配置。
 - `reports/`：已生成的 HTML / Markdown 示例日报。
 - `prototypes/`：产品原型 HTML。
+- `assets/media/`：报告中引用的截图、官方视频缩略图、GIF 或录屏素材。
 - `docs/`：MVP 产品方案、技术实施清单、参考思路沉淀。
 
 ## 快速运行
@@ -41,3 +42,18 @@ open prototypes/agent-intel-product-prototype.html
 6. 人工 Review：打分、取舍、沉淀、下一步动作。
 7. 反馈进化：评分样本反哺偏好和排序规则。
 
+## 视觉证据
+
+每条人工证据可以配置 `media` 字段，用来把真实产品截图、官方视频缩略图、GIF 或本地录屏挂到报告里：
+
+```json
+{
+  "type": "video_thumbnail",
+  "url": "assets/media/cursor-design-mode-multiselect.jpg",
+  "source_url": "https://cursor.com/changelog/design-mode-improvements#multi-select-elements",
+  "title_zh": "多选 UI 元素",
+  "caption_zh": "官方演示显示用户可在浏览器里同时选择多个界面元素，让 Agent 基于元素关系和周边布局执行修改。"
+}
+```
+
+生成到 `reports/` 后，本地 `assets/media/...` 会自动解析为 `../assets/media/...`，方便 HTML 和 Markdown 都能正常显示。

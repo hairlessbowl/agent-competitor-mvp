@@ -49,6 +49,7 @@ class Evidence:
     summary_zh: str = ""
     confidence: float = 0.5
     tags: List[str] = field(default_factory=list)
+    media: List[Dict[str, Any]] = field(default_factory=list)
     relevance_score: float = 0.0
     in_window: bool = False
     raw_query: Optional[str] = None
@@ -82,6 +83,10 @@ def parse_date(value: Optional[str]) -> Optional[dt.date]:
 
 def normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(value or "")).strip()
+
+
+def clean_output(text: str) -> str:
+    return "\n".join(line.rstrip() for line in text.splitlines()) + "\n"
 
 
 def fetch_url(url: str, timeout: int = 20) -> str:
@@ -168,6 +173,7 @@ def evidence_from_manual(config: Dict[str, Any]) -> List[Evidence]:
                 title_zh=raw.get("title_zh", ""),
                 summary_zh=raw.get("summary_zh", ""),
                 confidence=float(raw.get("confidence", 0.6)),
+                media=raw.get("media", []),
             )
         )
     return items
@@ -329,6 +335,26 @@ def render_markdown(config: Dict[str, Any], items: List[Evidence], today: dt.dat
     baseline = [i for i in items if not i.in_window]
     all_tags = sorted({tag for item in in_window for tag in item.tags})
 
+    def media_markdown(item: Evidence) -> List[str]:
+        def report_media_url(url: str) -> str:
+            if not url or re.match(r"^(https?:|data:|/|\.\./)", url):
+                return url
+            return f"../{url}"
+
+        media_lines: List[str] = []
+        for media in item.media[:2]:
+            url = report_media_url(media.get("url", ""))
+            if not url:
+                continue
+            title = media.get("title_zh") or media.get("title") or "视觉证据"
+            caption = media.get("caption_zh") or media.get("caption") or "视觉证据，需结合原始来源理解。"
+            source_url = media.get("source_url") or item.url
+            media_lines.append(f"  - 视觉证据：![{title}]({url})")
+            media_lines.append(f"    - 说明：{caption}")
+            if source_url:
+                media_lines.append(f"    - 来源：[{source_url}]({source_url})")
+        return media_lines
+
     lines: List[str] = []
     lines.append(f"# {config.get('report_title', 'Agent Competitor Intelligence')}")
     lines.append("")
@@ -377,6 +403,7 @@ def render_markdown(config: Dict[str, Any], items: List[Evidence], today: dt.dat
                 lines.append(f"  - 信号：{display_summary(item)}")
                 if item.tags:
                     lines.append(f"  - 标签：{', '.join(capability_label(config, tag) for tag in item.tags)}")
+                lines.extend(media_markdown(item))
                 lines.append(f"  - 证据：[{item.url}]({item.url})")
         if target_base:
             lines.append("- 历史基线/补充证据：")
@@ -451,6 +478,61 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
 
     def tag_chip(tag: str) -> str:
         return chip(capability_label(config, tag))
+
+    def media_label(media_type: str) -> str:
+        return {
+            "screenshot": "截图",
+            "video_thumbnail": "视频缩略图",
+            "gif": "GIF",
+            "recording": "录屏",
+            "official_cover": "官方封面",
+        }.get(media_type, media_type or "媒体")
+
+    def media_title(media: Dict[str, Any]) -> str:
+        return media.get("title_zh") or media.get("title") or media_label(str(media.get("type", "")))
+
+    def media_caption(media: Dict[str, Any]) -> str:
+        return media.get("caption_zh") or media.get("caption") or "视觉证据，需结合原始来源理解。"
+
+    def media_source_url(media: Dict[str, Any], fallback: str) -> str:
+        return media.get("source_url") or fallback
+
+    def report_media_url(url: str) -> str:
+        if not url or re.match(r"^(https?:|data:|/|\.\./)", url):
+            return url
+        return f"../{url}"
+
+    def media_strip(item: Evidence, limit: int = 2, compact: bool = False) -> str:
+        selected = item.media[:limit]
+        if not selected:
+            return '<div class="media-empty">暂无截图/录屏，建议在 Review 时补一手截图。</div>' if not compact else ""
+        cards = []
+        for media in selected:
+            url = h(report_media_url(media.get("url", "")))
+            if not url:
+                continue
+            source_url = h(media_source_url(media, item.url))
+            title = h(media_title(media))
+            caption = h(media_caption(media))
+            kind = h(media_label(str(media.get("type", ""))))
+            cards.append(
+                f"""
+                <figure class="media-card">
+                  <a href="{source_url}" target="_blank" rel="noreferrer">
+                    <img src="{url}" alt="{title}" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>{kind}</span>
+                    <strong>{title}</strong>
+                    <em>{caption}</em>
+                  </figcaption>
+                </figure>
+                """
+            )
+        classes = "media-strip compact" if compact else "media-strip"
+        if len(cards) == 1:
+            classes += " single"
+        return f'<div class="{classes}">{"".join(cards)}</div>' if cards else ""
 
     def confidence_class(item: Evidence) -> str:
         if item.confidence >= 0.85:
@@ -681,6 +763,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
                 </div>
                 <h3>{h(display_title(item))}</h3>
                 <p>{h(why_matters(item))}</p>
+                {media_strip(item, limit=2, compact=True)}
                 <div class="action-line"><strong>{h(action)}</strong><span>{h(hint)}</span></div>
                 <div class="tags">{tags}</div>
                 <p class="source-link">{compact_link(item.url)}</p>
@@ -773,6 +856,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
                   </div>
                   <h4>{h(display_title(item))}</h4>
                   <p>{h(display_summary(item))}</p>
+                  {media_strip(item, limit=2, compact=True)}
                   <div class="tags">{tags}</div>
                   {original}
                   <p class="source-link">{compact_link(item.url, '查看证据原文')}</p>
@@ -814,6 +898,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
             f"<td>{h(source_type_label(item.source_type))}</td>"
             f"<td>{h(item.published_at or '日期待确认')}</td>"
             f"<td>{h(tags)}</td>"
+            f"<td>{len(item.media) if item.media else '-'}</td>"
             f"<td>{h(item.relevance_score)}</td>"
             f"<td>{compact_link(item.url, '打开')}</td>"
             "</tr>"
@@ -836,6 +921,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
               </div>
               <h3>{h(display_title(item))}</h3>
               <p>{h(why_matters(item))}</p>
+              {media_strip(item, limit=2, compact=True)}
               <div class="review-suggestion"><strong>推荐动作：{h(action)}</strong><span>{h(hint)}</span></div>
               <div class="dimensions">{dim_html}</div>
               <div class="review-controls">
@@ -853,6 +939,27 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
             """
         )
     review_cards_html = "".join(review_cards) or '<p class="muted">暂无可 Review 的窗口内证据。</p>'
+
+    media_wall_cards = []
+    for item in [i for i in in_window if i.media][:6]:
+        tags = "".join(tag_chip(t) for t in item.tags)
+        media_wall_cards.append(
+            f"""
+            <article class="media-evidence-card">
+              <div class="evidence-meta">
+                <span class="badge {confidence_class(item)}">{confidence_label(item)}</span>
+                <span>{h(item.target)}</span>
+                <span>{h(item.published_at or '日期待确认')}</span>
+              </div>
+              <h3>{h(display_title(item))}</h3>
+              {media_strip(item, limit=3)}
+              <p>{h(display_summary(item))}</p>
+              <div class="tags">{tags}</div>
+              <p class="source-link">{compact_link(item.url, '查看原始来源')}</p>
+            </article>
+            """
+        )
+    media_wall_html = "".join(media_wall_cards) or '<p class="muted">暂无视觉证据。建议在人工 Review 时补截图、GIF 或录屏。</p>'
 
     tag_chips = "".join(tag_chip(t) for t in all_tags) or '<span class="muted">暂无标签</span>'
     target_counts = ", ".join(summarize_target_counts(in_window)) if in_window else "暂无窗口内证据"
@@ -1020,6 +1127,88 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
     .priority-3 .signal-rank {{ background: var(--teal); }}
     .signal-card h3, .review-card h3, .insight-card h3 {{ margin: 8px 0 8px; }}
     .signal-card p, .review-card p, .insight-card p {{ margin: 0 0 10px; }}
+    .media-strip {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }}
+    .media-strip.compact {{
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin: 12px 0 10px;
+    }}
+    .media-strip.single {{
+      grid-template-columns: minmax(0, 1fr);
+    }}
+    .media-card {{
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }}
+    .media-card a {{
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }}
+    .media-card img {{
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #edf1f7;
+    }}
+    .media-card figcaption {{
+      display: grid;
+      gap: 4px;
+      padding: 10px 12px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }}
+    .media-card figcaption span {{
+      width: fit-content;
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+    }}
+    .media-card figcaption strong {{
+      color: var(--ink);
+      font-size: 13px;
+    }}
+    .media-card figcaption em {{
+      font-style: normal;
+    }}
+    .media-empty {{
+      margin: 12px 0;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      font-size: 13px;
+    }}
+    .media-evidence-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }}
+    .media-evidence-card {{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }}
+    .media-evidence-card h3 {{
+      margin: 8px 0 12px;
+    }}
+    .media-evidence-card > p {{
+      margin: 10px 0;
+    }}
     .action-line, .review-suggestion {{
       display: grid;
       gap: 2px;
@@ -1372,6 +1561,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
       .hero-judgement p {{ font-size: 17px; }}
       .decision-grid {{ grid-template-columns: 1fr; }}
       .signal-card {{ grid-template-columns: 1fr; }}
+      .media-strip, .media-evidence-grid {{ grid-template-columns: 1fr; }}
       .viz-grid {{ grid-template-columns: 1fr; }}
       .bar-row {{ grid-template-columns: 120px 1fr 30px; }}
       .timeline-item {{ grid-template-columns: 1fr; }}
@@ -1401,6 +1591,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
       <nav class="quick-nav">
         <a href="#today">今日判断</a>
         <a href="#signals">Top 信号</a>
+        <a href="#visuals">视觉证据</a>
         <a href="#insights">设计启发</a>
         <a href="#competitors">竞品变化</a>
         <a href="#matrix">能力矩阵</a>
@@ -1428,6 +1619,16 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
         </div>
         <div class="signal-stack">{''.join(top_signal_cards)}</div>
       </div>
+    </section>
+
+    <section id="visuals">
+      <div class="section-head">
+        <div>
+          <h2>视觉证据墙</h2>
+          <p>优先展示真实产品截图、官方视频缩略图、GIF 或录屏；每个媒体都保留来源和说明，方便设计师快速建立画面感。</p>
+        </div>
+      </div>
+      <div class="media-evidence-grid">{media_wall_html}</div>
     </section>
 
     <section id="insights">
@@ -1513,7 +1714,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
       <div class="table-wrap">
         <table class="evidence-table">
           <thead>
-            <tr><th>状态</th><th>竞品</th><th>标题</th><th>来源类型</th><th>日期</th><th>标签</th><th>评分</th><th>链接</th></tr>
+            <tr><th>状态</th><th>竞品</th><th>标题</th><th>来源类型</th><th>日期</th><th>标签</th><th>媒体</th><th>评分</th><th>链接</th></tr>
           </thead>
           <tbody>{''.join(evidence_rows)}</tbody>
         </table>
@@ -1565,12 +1766,12 @@ def main() -> int:
     if args.format in ("md", "both"):
         out = output_path(explicit_out, default_base, ".md", base_dir)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_markdown(config, analyzed, today), encoding="utf-8")
+        out.write_text(clean_output(render_markdown(config, analyzed, today)), encoding="utf-8")
         written.append(out)
     if args.format in ("html", "both"):
         out = output_path(explicit_out, default_base, ".html", base_dir)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_html(config, analyzed, today), encoding="utf-8")
+        out.write_text(clean_output(render_html(config, analyzed, today)), encoding="utf-8")
         written.append(out)
 
     for out in written:

@@ -51,10 +51,16 @@
 - **Devin Desktop：从结对编程转向 Agent 管理台**（Cognition，2026-06-02，置信度 高）
   - 信号：Cognition 发布 Devin Desktop，定位为 Windsurf 的下一代形态。核心信号是从“和一个 Agent 结对编程”转向“管理多个本地/云端 Agent”，并通过 Agent Command Center 和 Spaces 共享上下文。
   - 标签：多 Agent 协同, 上下文/记忆管理
+  - 视觉证据：![Devin Desktop 发布封面](../assets/media/devin-desktop-cognition-cover.jpg)
+    - 说明：官方发布图用于标记 Devin 从结对编程产品转向本地/云端 Agent 管理工作台的定位变化。
+    - 来源：[https://cognition.ai/blog/introducing-devin-desktop](https://cognition.ai/blog/introducing-devin-desktop)
   - 证据：[https://cognition.ai/blog/introducing-devin-desktop](https://cognition.ai/blog/introducing-devin-desktop)
 - **Windsurf 更名 Devin Desktop，并接入多种 Agent 协议**（Devin，2026-06-02，置信度 高）
   - 信号：Devin Desktop 支持 Agent Client Protocol，Codex、Claude Agent、OpenCode 和内部 Agent 可以进入同一工作台；同时发布 Devin Local，强调本地 Agent、token 效率提升和 subagent 支持。
   - 标签：代码/研发 Agent, 多 Agent 协同, 工具生态/插件
+  - 视觉证据：![Windsurf 更名 Devin Desktop](../assets/media/devin-desktop-cover.jpg)
+    - 说明：官方封面用于确认品牌与产品形态变化，后续需要补充实际 Agent Command Center 界面截图。
+    - 来源：[https://devin.ai/blog/windsurf-is-now-devin-desktop](https://devin.ai/blog/windsurf-is-now-devin-desktop)
   - 证据：[https://devin.ai/blog/windsurf-is-now-devin-desktop](https://devin.ai/blog/windsurf-is-now-devin-desktop)
 
 ### Cursor
@@ -69,7 +75,13 @@
 - **Cursor Design Mode 支持多选 UI 元素与语音输入**（Cursor Changelog，2026-06-05，置信度 高）
   - 信号：Cursor 浏览器中的 Design Mode 已支持同时选择多个 UI 元素，并可在 Agent 运行时用语音补充意图。Agent 能看到所选元素、代码、周边布局和视觉关系，这对设计团队的“指哪改哪”交互很有参考价值。
   - 标签：代码/研发 Agent, 浏览器/电脑操作, 设计/原型生成
-  - 证据：[https://cursor.com/changelog](https://cursor.com/changelog)
+  - 视觉证据：![多选 UI 元素](../assets/media/cursor-design-mode-multiselect.jpg)
+    - 说明：官方演示显示用户可在浏览器里同时选择多个界面元素，让 Agent 基于元素关系和周边布局执行修改。
+    - 来源：[https://cursor.com/changelog/design-mode-improvements#multi-select-elements](https://cursor.com/changelog/design-mode-improvements#multi-select-elements)
+  - 视觉证据：![运行中语音补充意图](../assets/media/cursor-design-mode-voice.jpg)
+    - 说明：官方演示显示麦克风入口在 Agent 运行时仍可用，用户可以边看执行边追加下一步修改意图。
+    - 来源：[https://cursor.com/changelog/design-mode-improvements#voice-input](https://cursor.com/changelog/design-mode-improvements#voice-input)
+  - 证据：[https://cursor.com/changelog/design-mode-improvements](https://cursor.com/changelog/design-mode-improvements)
 
 ## 可借鉴交互范式
 1. 设计侧应重点研究“可点选/可框选/可语音补充”的 UI 批注范式，而不是只依赖长 prompt。
@@ -105,7 +117,7 @@
 - [窗口内] OpenAI Codex｜Codex 从代码 Agent 扩展到多角色工作流｜官方｜2026-06-02｜score=16.05｜[link](https://openai.com/index/codex-for-every-role-tool-workflow/)
 - [窗口内] Manus｜Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力｜第三方｜2026-06-05｜score=13.7｜[link](https://stackbuilt.co/blog/manus-ai-agent-current-status-2026)
 - [窗口内] Cursor｜Cursor Canvas 支持 Design Mode，并展示上下文使用报告｜官方｜2026-06-04｜score=13.25｜[link](https://cursor.com/changelog)
-- [窗口内] Cursor｜Cursor Design Mode 支持多选 UI 元素与语音输入｜官方｜2026-06-05｜score=12.25｜[link](https://cursor.com/changelog)
+- [窗口内] Cursor｜Cursor Design Mode 支持多选 UI 元素与语音输入｜官方｜2026-06-05｜score=12.25｜[link](https://cursor.com/changelog/design-mode-improvements)
 - [窗口内] Claude / Claude Code｜Claude 强化企业角色与管理权限｜官方｜2026-06-02｜score=7.0｜[link](https://support.claude.com/en/articles/12138966-release-notes)
 - [基线/待确认] Claude / Claude Code｜Claude Computer Use 基线：可操作屏幕、文件与开发工具｜官方｜2026-03-23｜score=13.15｜[link](https://support.claude.com/en/articles/12138966-release-notes)
 - [基线/待确认] Manus｜Manus 基线：区分轻量 Chat Mode 与自主 Agent Mode｜官方｜2026-03-16｜score=11.65｜[link](https://help.manus.im/en/articles/11711128-what-are-the-differences-between-chat-mode-and-agent-mode)
