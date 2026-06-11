@@ -96,6 +96,201 @@
     }
     .section-head h2 { margin-bottom: 4px; }
     .section-head p { margin: 0; color: var(--muted); max-width: 620px; }
+    .workbench {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .workbench-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+      background: #fbfcff;
+    }
+    .workbench-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 850;
+      font-size: 18px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .workbench-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .workbench-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 14px;
+      padding: 16px;
+    }
+    .workspace {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+    .screen-guidance {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .screen-guidance p {
+      margin: 0;
+      color: #374151;
+      font-size: 14px;
+    }
+    .status-pill {
+      width: fit-content;
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .task-path {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .task-step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+    .task-step strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .task-step span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .daily-judgement {
+      border: 2px solid #111827;
+      border-radius: 8px;
+      padding: 18px;
+      background: #fff;
+    }
+    .daily-judgement .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .daily-judgement h2 {
+      max-width: 840px;
+      font-size: 25px;
+      line-height: 1.38;
+      margin-bottom: 12px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      min-height: 86px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .kpi strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .kpi span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .drawer {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcff;
+    }
+    .drawer h3 {
+      font-size: 16px;
+      margin: 2px 0 8px;
+    }
+    .drawer > p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .right-note {
+      display: grid;
+      gap: 10px;
+    }
+    .note-block {
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+    .note-block strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .note-block p {
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .note-block span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .drawer-tip {
+      margin-top: 12px;
+      padding: 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #24468f;
+      font-size: 13px;
+      line-height: 1.55;
+    }
     .decision-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.45fr;
@@ -583,6 +778,10 @@
       .meta-grid { grid-template-columns: 1fr; }
       .metric strong { font-size: 22px; }
       .hero-judgement p { font-size: 17px; }
+      .workbench-topbar { align-items: flex-start; flex-direction: column; }
+      .workbench-body { grid-template-columns: 1fr; }
+      .screen-guidance { grid-template-columns: 1fr; }
+      .task-path, .kpis { grid-template-columns: 1fr; }
       .decision-grid { grid-template-columns: 1fr; }
       .signal-card { grid-template-columns: 1fr; }
       .media-strip, .media-evidence-grid { grid-template-columns: 1fr; }
@@ -613,8 +812,7 @@
         <p>本周最值得讨论的是：通用 Agent 正在从对话/代码助手转向可视化工作台，多 Agent 管理和指向式批注会成为前台体验。</p>
       </div>
       <nav class="quick-nav">
-        <a href="#today">今日判断</a>
-        <a href="#signals">Top 信号</a>
+        <a href="#today">主路径</a>
         <a href="#visuals">视觉证据</a>
         <a href="#insights">设计启发</a>
         <a href="#competitors">竞品变化</a>
@@ -623,25 +821,49 @@
       </nav>
     </header>
 
-    <section class="decision-grid" id="today">
-      <div class="decision-card">
-        <h2>今日判断</h2>
-        <p class="lead">本周最值得讨论的是：通用 Agent 正在从对话/代码助手转向可视化工作台，多 Agent 管理和指向式批注会成为前台体验。</p>
-        <div class="chips"><span class="chip">浏览器/电脑操作</span><span class="chip">代码/研发 Agent</span><span class="chip">设计/原型生成</span><span class="chip">企业治理/权限</span><span class="chip">上下文/记忆管理</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span><span class="chip">长任务/工作流</span></div>
-        <div class="decision-actions">
-          <div class="decision-action"><strong>先看 Top 3</strong><span class="muted">优先处理最可能影响设计方向的信号。</span></div>
-          <div class="decision-action"><strong>本周开设计议题</strong><span class="muted">围绕“指向式批注、多 Agent 管理、执行可见性”做一次方案发散。</span></div>
-          <div class="decision-action"><strong>低置信单独复核</strong><span class="muted">第三方来源不直接进入结论，先补官方或一手体验。</span></div>
+    <section class="workbench" id="today">
+      <div class="workbench-topbar">
+        <div class="workbench-title"><span class="dot"></span>日报首页 · 入口页</div>
+        <div class="workbench-actions">
+          <a class="button" href="#visuals">看视觉证据</a>
+          <a class="button" href="#raw">展开原始证据</a>
+          <a class="button primary" href="#review">进入 Review</a>
         </div>
       </div>
-      <div id="signals">
-        <div class="section-head">
-          <div>
-            <h2>今日 Top 3 信号</h2>
-            <p>按相关性、可信度和可行动性排序，读完这三条就能进入讨论。</p>
+      <div class="workbench-body">
+        <section class="workspace">
+          <div class="screen-guidance">
+            <p><strong>这个页面只做一件事：</strong>让设计团队先读懂今天最重要的判断，然后处理 Top 信号，最后进入 Review 或沉淀。</p>
+            <span class="status-pill">主路径</span>
           </div>
-        </div>
-        <div class="signal-stack">
+
+          <div class="task-path">
+            <div class="task-step"><strong>1. 看今日判断</strong><span>先确认今天是否值得开设计讨论。</span></div>
+            <div class="task-step"><strong>2. 处理 Top 3</strong><span>每条信号都有推荐动作和证据。</span></div>
+            <div class="task-step"><strong>3. 进入 Review</strong><span>对剩余信号打分、取舍、沉淀。</span></div>
+          </div>
+
+          <div class="daily-judgement">
+            <p class="eyebrow">今日一句话判断</p>
+            <h2>本周最值得讨论的是：通用 Agent 正在从对话/代码助手转向可视化工作台，多 Agent 管理和指向式批注会成为前台体验。</h2>
+            <div class="chips"><span class="chip">浏览器/电脑操作</span><span class="chip">代码/研发 Agent</span><span class="chip">设计/原型生成</span><span class="chip">企业治理/权限</span><span class="chip">上下文/记忆管理</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span><span class="chip">长任务/工作流</span></div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><strong>8</strong><span>近七天有效信号</span></div>
+            <div class="kpi"><strong>5</strong><span>监控竞品</span></div>
+            <div class="kpi"><strong>7</strong><span>官方来源</span></div>
+            <div class="kpi"><strong>3</strong><span>建议转设计议题</span></div>
+          </div>
+
+          <div id="signals">
+            <div class="section-head">
+              <div>
+                <h2>今日 Top 3 信号</h2>
+                <p>按 demo 交互目标排序：优先展示有视觉证据、能启发设计动作的信号。</p>
+              </div>
+            </div>
+            <div class="signal-stack">
             <article class="signal-card priority-1">
               <div class="signal-rank">Top 1</div>
               <div class="signal-body">
@@ -649,14 +871,36 @@
                   <span class="badge high">高置信</span>
                   <span>Cursor</span>
                   <span>官方</span>
-                  <span>2026-06-04</span>
+                  <span>2026-06-05</span>
                 </div>
-                <h3>Cursor SDK 增加自定义工具、自动审查与嵌套子 Agent</h3>
-                <p>多 Agent 正在从后台调度能力变成前台工作台对象，会影响任务看板、状态可视化和上下文共享。</p>
+                <h3>Cursor Design Mode 支持多选 UI 元素与语音输入</h3>
+                <p>它把用户意图从长 prompt 拉回到可见界面对象，适合设计团队借鉴“指哪改哪”的交互。</p>
+                <div class="media-strip compact">
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#multi-select-elements" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-multiselect.jpg" alt="多选 UI 元素" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>多选 UI 元素</strong>
+                    <em>官方演示显示用户可在浏览器里同时选择多个界面元素，让 Agent 基于元素关系和周边布局执行修改。</em>
+                  </figcaption>
+                </figure>
 
-                <div class="action-line"><strong>做方案发散</strong><span>讨论多 Agent 管理台、任务分派和并行状态。</span></div>
-                <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">多 Agent 协同</span><span class="chip">工具生态/插件</span><span class="chip">上下文/记忆管理</span></div>
-                <p class="source-link"><a href="https://cursor.com/changelog" target="_blank" rel="noreferrer">打开来源</a></p>
+                <figure class="media-card">
+                  <a href="https://cursor.com/changelog/design-mode-improvements#voice-input" target="_blank" rel="noreferrer">
+                    <img src="../assets/media/cursor-design-mode-voice.jpg" alt="运行中语音补充意图" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span>视频缩略图</span>
+                    <strong>运行中语音补充意图</strong>
+                    <em>官方演示显示麦克风入口在 Agent 运行时仍可用，用户可以边看执行边追加下一步修改意图。</em>
+                  </figcaption>
+                </figure>
+                </div>
+                <div class="action-line"><strong>转设计议题</strong><span>拆成可框选、可接管、可预览的交互方案。</span></div>
+                <div class="tags"><span class="chip">代码/研发 Agent</span><span class="chip">浏览器/电脑操作</span><span class="chip">设计/原型生成</span></div>
+                <p class="source-link"><a href="https://cursor.com/changelog/design-mode-improvements" target="_blank" rel="noreferrer">打开来源</a></p>
               </div>
             </article>
 
@@ -718,6 +962,19 @@
               </div>
             </article>
             </div>
+          </div>
+        </section>
+
+        <aside class="drawer">
+          <h3>下一步动作</h3>
+          <p>右侧只回答“读完今天该做什么”，不承担导航职责。</p>
+          <div class="right-note">
+      <div class="note-block"><strong>主动作</strong><p>转设计议题：Cursor Design Mode 支持多选 UI 元素与语音输入</p><span>拆成可框选、可接管、可预览的交互方案。</span></div>
+      <div class="note-block"><strong>复核动作</strong><p>Manus 六月状态：第三方称其仍在扩展研究、浏览器和 API 能力</p><span>先补官方来源或一手体验。</span></div>
+      <div class="note-block"><strong>沉淀动作</strong><p>Devin Desktop：从结对编程转向 Agent 管理台</p><span>转为能力卡片、设计议题或老板汇报素材。</span></div>
+    </div>
+          <div class="drawer-tip">低置信/第三方信号：1 条。它们不直接进入结论，先补官方来源、一手体验截图或录屏。</div>
+        </aside>
       </div>
     </section>
 
@@ -1396,7 +1653,7 @@
       <ul class="plain-list"><li>Cursor 的 Design Mode 是否能迁移到我方设计/Agent 协同：框选元素、语音补充、视觉上下文如何落到具体任务？</li><li>Devin Desktop 的 Agent Command Center 是否意味着“管理多个 Agent”会成为下一代 IDE/工作台主界面？</li><li>Codex Sites/annotations 是否会把 Agent 从代码交付推进到可交互产品原型交付？</li><li>Manus 的 Wide Research/Browser Operator 需要更多一手验证，尤其是权限、可控性、失败恢复体验。</li></ul>
     </section>
 
-    <details class="panel raw-details">
+    <details class="panel raw-details" id="raw">
       <summary>
         <div class="raw-summary">
           <div>

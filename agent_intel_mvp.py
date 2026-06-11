@@ -459,7 +459,29 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
     taxonomy = list(config.get("capability_taxonomy", {}).keys())
     all_tags = sorted({tag for item in in_window for tag in item.tags})
     target_names = [t["name"] for t in config.get("targets", [])]
-    top_items = sorted(in_window, key=lambda x: (x.relevance_score, x.confidence), reverse=True)[:3]
+
+    def frontpage_priority(item: Evidence) -> float:
+        score = item.relevance_score
+        tags = set(item.tags)
+        if item.media:
+            score += 4
+        if "design_prototyping" in tags:
+            score += 5
+        if "browser_computer_use" in tags:
+            score += 3
+        if {"design_prototyping", "browser_computer_use"} <= tags:
+            score += 6
+        if item.source_type == "official":
+            score += 1
+        if "multi_agent" in tags:
+            score += 2
+        if item.source_type in {"third_party", "search_result"}:
+            score -= 4
+        if item.confidence < 0.65:
+            score -= 6
+        return score
+
+    top_items = sorted(in_window, key=lambda x: (frontpage_priority(x), x.relevance_score, x.confidence), reverse=True)[:3]
     review_items = sorted(in_window, key=lambda x: (x.relevance_score, x.confidence), reverse=True)[:10]
 
     def h(value: Any) -> str:
@@ -963,6 +985,21 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
 
     tag_chips = "".join(tag_chip(t) for t in all_tags) or '<span class="muted">暂无标签</span>'
     target_counts = ", ".join(summarize_target_counts(in_window)) if in_window else "暂无窗口内证据"
+    official_count = len([item for item in in_window if item.source_type == "official"])
+    design_topic_count = len([item for item in in_window if recommended_action(item)[0] == "转设计议题"])
+    review_needed_count = len([item for item in in_window if item.confidence < 0.65 or item.source_type in {"third_party", "search_result"}])
+    primary_item = top_items[0] if top_items else None
+    primary_action, primary_hint = recommended_action(primary_item) if primary_item else ("先补信源", "当前窗口内证据不足，建议先扩展官方来源和一手体验。")
+    follow_up_item = next(
+        (item for item in in_window if item.confidence < 0.65 or item.source_type in {"third_party", "search_result"}),
+        None,
+    )
+    deposit_item = next((item for item in top_items if "multi_agent" in item.tags), primary_item)
+    next_actions_html = f"""
+      <div class="note-block"><strong>主动作</strong><p>{h(primary_action)}：{h(display_title(primary_item) if primary_item else '补充今日高价值信号')}</p><span>{h(primary_hint)}</span></div>
+      <div class="note-block"><strong>复核动作</strong><p>{h(display_title(follow_up_item) if follow_up_item else '暂无必须复核的低置信线索')}</p><span>{'先补官方来源或一手体验。' if follow_up_item else '今天可以把精力放在方案讨论和沉淀。'}</span></div>
+      <div class="note-block"><strong>沉淀动作</strong><p>{h(display_title(deposit_item) if deposit_item else '把今日判断沉淀进竞品库')}</p><span>转为能力卡片、设计议题或老板汇报素材。</span></div>
+    """
 
     questions = [
         "Cursor 的 Design Mode 是否能迁移到我方设计/Agent 协同：框选元素、语音补充、视觉上下文如何落到具体任务？",
@@ -1072,6 +1109,201 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
     }}
     .section-head h2 {{ margin-bottom: 4px; }}
     .section-head p {{ margin: 0; color: var(--muted); max-width: 620px; }}
+    .workbench {{
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }}
+    .workbench-topbar {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+      background: #fbfcff;
+    }}
+    .workbench-title {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 850;
+      font-size: 18px;
+    }}
+    .dot {{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }}
+    .workbench-actions {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }}
+    .button {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }}
+    .button.primary {{
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }}
+    .workbench-body {{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 14px;
+      padding: 16px;
+    }}
+    .workspace {{
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }}
+    .screen-guidance {{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #f8fafc;
+    }}
+    .screen-guidance p {{
+      margin: 0;
+      color: #374151;
+      font-size: 14px;
+    }}
+    .status-pill {{
+      width: fit-content;
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }}
+    .task-path {{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }}
+    .task-step {{
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }}
+    .task-step strong {{
+      display: block;
+      margin-bottom: 4px;
+    }}
+    .task-step span {{
+      color: var(--muted);
+      font-size: 12px;
+    }}
+    .daily-judgement {{
+      border: 2px solid #111827;
+      border-radius: 8px;
+      padding: 18px;
+      background: #fff;
+    }}
+    .daily-judgement .eyebrow {{
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 850;
+    }}
+    .daily-judgement h2 {{
+      max-width: 840px;
+      font-size: 25px;
+      line-height: 1.38;
+      margin-bottom: 12px;
+    }}
+    .kpis {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }}
+    .kpi {{
+      min-height: 86px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }}
+    .kpi strong {{
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }}
+    .kpi span {{
+      color: var(--muted);
+      font-size: 13px;
+    }}
+    .drawer {{
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcff;
+    }}
+    .drawer h3 {{
+      font-size: 16px;
+      margin: 2px 0 8px;
+    }}
+    .drawer > p {{
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }}
+    .right-note {{
+      display: grid;
+      gap: 10px;
+    }}
+    .note-block {{
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }}
+    .note-block strong {{
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }}
+    .note-block p {{
+      margin: 0 0 6px;
+      font-weight: 700;
+    }}
+    .note-block span {{
+      color: var(--muted);
+      font-size: 12px;
+    }}
+    .drawer-tip {{
+      margin-top: 12px;
+      padding: 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #24468f;
+      font-size: 13px;
+      line-height: 1.55;
+    }}
     .decision-grid {{
       display: grid;
       grid-template-columns: 0.95fr 1.45fr;
@@ -1559,6 +1791,10 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
       .meta-grid {{ grid-template-columns: 1fr; }}
       .metric strong {{ font-size: 22px; }}
       .hero-judgement p {{ font-size: 17px; }}
+      .workbench-topbar {{ align-items: flex-start; flex-direction: column; }}
+      .workbench-body {{ grid-template-columns: 1fr; }}
+      .screen-guidance {{ grid-template-columns: 1fr; }}
+      .task-path, .kpis {{ grid-template-columns: 1fr; }}
       .decision-grid {{ grid-template-columns: 1fr; }}
       .signal-card {{ grid-template-columns: 1fr; }}
       .media-strip, .media-evidence-grid {{ grid-template-columns: 1fr; }}
@@ -1589,8 +1825,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
         <p>{h(hero_judgement())}</p>
       </div>
       <nav class="quick-nav">
-        <a href="#today">今日判断</a>
-        <a href="#signals">Top 信号</a>
+        <a href="#today">主路径</a>
         <a href="#visuals">视觉证据</a>
         <a href="#insights">设计启发</a>
         <a href="#competitors">竞品变化</a>
@@ -1599,25 +1834,58 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
       </nav>
     </header>
 
-    <section class="decision-grid" id="today">
-      <div class="decision-card">
-        <h2>今日判断</h2>
-        <p class="lead">{h(hero_judgement())}</p>
-        <div class="chips">{tag_chips}</div>
-        <div class="decision-actions">
-          <div class="decision-action"><strong>先看 Top 3</strong><span class="muted">优先处理最可能影响设计方向的信号。</span></div>
-          <div class="decision-action"><strong>本周开设计议题</strong><span class="muted">围绕“指向式批注、多 Agent 管理、执行可见性”做一次方案发散。</span></div>
-          <div class="decision-action"><strong>低置信单独复核</strong><span class="muted">第三方来源不直接进入结论，先补官方或一手体验。</span></div>
+    <section class="workbench" id="today">
+      <div class="workbench-topbar">
+        <div class="workbench-title"><span class="dot"></span>日报首页 · 入口页</div>
+        <div class="workbench-actions">
+          <a class="button" href="#visuals">看视觉证据</a>
+          <a class="button" href="#raw">展开原始证据</a>
+          <a class="button primary" href="#review">进入 Review</a>
         </div>
       </div>
-      <div id="signals">
-        <div class="section-head">
-          <div>
-            <h2>今日 Top 3 信号</h2>
-            <p>按相关性、可信度和可行动性排序，读完这三条就能进入讨论。</p>
+      <div class="workbench-body">
+        <section class="workspace">
+          <div class="screen-guidance">
+            <p><strong>这个页面只做一件事：</strong>让设计团队先读懂今天最重要的判断，然后处理 Top 信号，最后进入 Review 或沉淀。</p>
+            <span class="status-pill">主路径</span>
           </div>
-        </div>
-        <div class="signal-stack">{''.join(top_signal_cards)}</div>
+
+          <div class="task-path">
+            <div class="task-step"><strong>1. 看今日判断</strong><span>先确认今天是否值得开设计讨论。</span></div>
+            <div class="task-step"><strong>2. 处理 Top 3</strong><span>每条信号都有推荐动作和证据。</span></div>
+            <div class="task-step"><strong>3. 进入 Review</strong><span>对剩余信号打分、取舍、沉淀。</span></div>
+          </div>
+
+          <div class="daily-judgement">
+            <p class="eyebrow">今日一句话判断</p>
+            <h2>{h(hero_judgement())}</h2>
+            <div class="chips">{tag_chips}</div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><strong>{len(in_window)}</strong><span>近七天有效信号</span></div>
+            <div class="kpi"><strong>{len(config.get('targets', []))}</strong><span>监控竞品</span></div>
+            <div class="kpi"><strong>{official_count}</strong><span>官方来源</span></div>
+            <div class="kpi"><strong>{design_topic_count}</strong><span>建议转设计议题</span></div>
+          </div>
+
+          <div id="signals">
+            <div class="section-head">
+              <div>
+                <h2>今日 Top 3 信号</h2>
+                <p>按 demo 交互目标排序：优先展示有视觉证据、能启发设计动作的信号。</p>
+              </div>
+            </div>
+            <div class="signal-stack">{''.join(top_signal_cards)}</div>
+          </div>
+        </section>
+
+        <aside class="drawer">
+          <h3>下一步动作</h3>
+          <p>右侧只回答“读完今天该做什么”，不承担导航职责。</p>
+          <div class="right-note">{next_actions_html}</div>
+          <div class="drawer-tip">低置信/第三方信号：{review_needed_count} 条。它们不直接进入结论，先补官方来源、一手体验截图或录屏。</div>
+        </aside>
       </div>
     </section>
 
@@ -1701,7 +1969,7 @@ def render_html(config: Dict[str, Any], items: List[Evidence], today: dt.date) -
       <ul class="plain-list">{question_items}</ul>
     </section>
 
-    <details class="panel raw-details">
+    <details class="panel raw-details" id="raw">
       <summary>
         <div class="raw-summary">
           <div>
